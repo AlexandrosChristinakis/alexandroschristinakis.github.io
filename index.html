@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://alexandroschristinakis.github.io/">
   <meta property="og:image" content="https://alexandroschristinakis.github.io/assets/alexandros-christinakis.webp">
   <link rel="icon" href="assets/grongo-paw.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,6 +24,7 @@
       <a href="#experience">Experience</a>
       <a href="#work">Projects</a>
       <a href="#research">Research</a>
+      <a href="#awards">Awards</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -81,6 +82,15 @@
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <h2 id="work-title">Selected <em>work.</em></h2>
       <div class="project-grid">
+        <article class="project project-featured">
+          <div class="project-art grongo-art"><img src="assets/grongo-mascot.webp" width="783" height="790" alt="" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="eyebrow">Research in progress · Local AI</p>
+            <h3>G.R.O.N.G.O.</h3>
+            <p>I’m designing an offline code checker that flags possible GDPR and company policy issues. It looks up the relevant rules on the local machine and can defer routine checks into batches when solar power is available.</p>
+            <a class="text-link" href="projects/grongo/">Explore the architecture <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
         <article class="project">
           <div class="project-art finctual"><img src="assets/finctual-grade-grongo.png" alt="" width="500" height="500" loading="lazy"></div>
           <div class="project-copy">
@@ -100,16 +110,35 @@
           </div>
         </article>
       </div>
-      <aside class="recognition" id="finctual-award" aria-labelledby="recognition-title">
-        <div>
-          <p class="eyebrow section-label">Team achievement · June 2026</p>
-          <h3 id="recognition-title">From track win to grand prize</h3>
-        </div>
-        <div>
-          <p>We built Finctual during the 24-hour iFX Hack, won the Keep Money Safe track, and later took the overall prize at iFX EXPO International in Limassol.</p>
-          <a class="text-link" href="https://www2.cs.ucy.ac.cy/index.php/news/highlights/1352-diakrise-phoiteton-plerophorikes-sto-ifx-hack-2026-trading-fintech-hackathon">Read the University of Cyprus coverage <span aria-hidden="true">↗</span></a>
-        </div>
-      </aside>
+    </section>
+
+    <section class="section wrap" id="awards" aria-labelledby="awards-title">
+      <p class="eyebrow section-label">Team Grongo</p>
+      <h2 id="awards-title">Two hackathon <em>wins.</em></h2>
+      <div class="project-grid awards-grid">
+        <article class="project award-card" id="boc-award">
+          <a class="award-photo award-photo-boc" href="assets/boc-hackathon-7.webp" aria-label="View the full Bank of Cyprus award photo">
+            <img src="assets/boc-hackathon-7.webp" width="1200" height="1600" loading="lazy" alt="Alexandros holding Team Grongo’s €7,000 first-place cheque">
+          </a>
+          <div class="project-copy">
+            <p class="eyebrow">First place · <time datetime="2026-11">November 2026</time></p>
+            <h3>BoC Fintech Hackathon 7.0</h3>
+            <p>Team Grongo won first place at the Bank of Cyprus fintech hackathon in Nicosia, earning the €7,000 team prize.</p>
+            <a class="text-link" href="https://medium.com/the-crowdpolicy-collection-en/boc-fintech-hackathon-7-0-ideas-for-apps-that-change-how-we-bank-pay-and-live-abfa4267527b">About the event <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project award-card" id="finctual-award">
+          <a class="award-photo" href="assets/ifx-hack-2026.webp" aria-label="View the full iFX Hack award photo">
+            <img src="assets/ifx-hack-2026.webp" width="800" height="533" loading="lazy" alt="Team Grongo holding the overall winner’s cheque at the iFX Hack showcase">
+          </a>
+          <div class="project-copy">
+            <p class="eyebrow">Overall winner · <time datetime="2026-06">June 2026</time></p>
+            <h3>iFX Hack 2026</h3>
+            <p>We built Finctual during the 24-hour hackathon, won the Keep Money Safe track, and took the overall prize after presenting at iFX EXPO International in Limassol.</p>
+            <a class="text-link" href="https://www5.cs.ucy.ac.cy/index.php/news/highlights/1352-diakrise-phoiteton-plerophorikes-sto-ifx-hack-2026-trading-fintech-hackathon">University of Cyprus coverage <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="section wrap" id="research" aria-labelledby="research-title">

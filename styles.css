@@ -139,3 +139,71 @@ h2 { font-size: clamp(2.5rem,5.8vw,5rem); line-height: .96; letter-spacing: -.06
   .masthead nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
   .masthead nav a { justify-self: start; }
 }
+
+.project-featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+.project-featured .project-art { aspect-ratio: auto; }
+.grongo-art, .case-mascot { background: radial-gradient(ellipse at 51% 47%, #eaf5dd, #cadfc5); }
+.project-featured .project-copy { justify-content: center; }
+.project-featured .text-link { margin-top: 0; }
+.award-photo { display: block; position: relative; flex: none; aspect-ratio: 4 / 3; background: var(--forest); }
+.award-photo:focus-visible { z-index: 1; outline-offset: -6px; outline-color: var(--lime); }
+.award-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.award-photo-boc img { object-position: center 70%; }
+.awards-grid .project-copy h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
+
+.case-hero h1 { font-size: clamp(2.4rem, 8vw, 6.5rem); overflow-wrap: anywhere; }
+.case-status { font: 700 .75rem/1.5 var(--mono); color: var(--green); }
+.case-mascot { display: grid; place-items: center; aspect-ratio: 1.12; border: 1px solid var(--line); border-radius: 18px; }
+.case-mascot img { width: 72%; filter: drop-shadow(0 9px 14px #183b3233); }
+.case-flow { margin-top: 28px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.case-training, .case-runtime, .case-flow figcaption { padding: clamp(17px, 3vw, 30px); }
+.case-training { display: grid; grid-template-columns: minmax(100px, .2fr) minmax(0, 1fr); align-items: baseline; gap: 8px 18px; background: #e9efdf; }
+.case-training .eyebrow { color: var(--green); }
+.case-training span { color: var(--green); font-weight: 800; padding-inline: .35em; }
+.case-runtime { background: var(--forest); }
+.case-runtime > .eyebrow { color: var(--lime); }
+.case-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 14px 0 0;
+  list-style: none;
+  counter-reset: steps;
+}
+.case-steps li { padding: clamp(16px, 2.3vw, 25px); border-radius: 12px; background: var(--paper); counter-increment: steps; }
+.case-steps li:nth-child(2) { background: var(--lime); }
+.case-steps li::before { content: '0' counter(steps); font: 700 .8rem/1.5 var(--mono); color: var(--green); }
+.case-steps h3, .case-finding h3 { font-size: clamp(1.32rem, 2.5vw, 1.9rem); line-height: 1.1; letter-spacing: -.035em; margin: 6px 0 10px; }
+.case-steps p, .case-flow figcaption, .case-checks { color: var(--muted); line-height: 1.6; }
+.case-flow figcaption { padding-block: 14px; font-size: .9rem; }
+.case-finding {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1fr);
+  gap: 14px 32px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fbfbf5;
+}
+.case-finding dl { margin: 0; }
+.case-finding dl div + div { margin-top: 8px; }
+.case-finding dt { font-weight: 700; }
+.case-finding dd { margin: 2px 0 0; color: var(--muted); }
+.case-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0 16px; }
+.case-metrics > div { background: #e9efdf; border-radius: 12px; padding: 18px; }
+.case-metrics strong { display: block; font-size: clamp(1.75rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -.04em; }
+.case-metrics span { display: block; margin-top: 7px; color: var(--muted); }
+.case-checks { max-width: 76ch; }
+.case-eval { margin-top: 20px; }
+
+@media (max-width: 720px) {
+  .project-featured, .case-training, .case-steps, .case-finding { grid-template-columns: minmax(0, 1fr); }
+  .case-mascot { max-width: 360px; }
+}
+@media (max-width: 480px) {
+  .case-metrics { grid-template-columns: minmax(0, 1fr); }
+  .case-metrics > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; }
+  .case-metrics span { margin-top: 0; }
+}
