@@ -2,7 +2,7 @@ const button = document.querySelector('#open-mascot-viewer');
 const stage = document.querySelector('#mascot-stage');
 const status = document.querySelector('#mascot-status');
 const viewerModule = '../../assets/vendor/model-viewer.min.js';
-const modelUrl = new URL('../../assets/grongo-inspector.glb', import.meta.url);
+const modelUrl = document.querySelector('.mascot-actions [download]').href;
 
 button.hidden = false;
 button.addEventListener('click', loadModel);
@@ -43,7 +43,7 @@ async function loadModel() {
 
     stage.classList.add('has-viewer');
     stage.append(viewer);
-    viewer.src = modelUrl.href;
+    viewer.src = modelUrl;
   } catch {
     showError();
   }
