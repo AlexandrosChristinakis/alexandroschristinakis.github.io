@@ -8,7 +8,7 @@
   <meta name="description" content="A research project on offline privacy checks for source code, local policy retrieval and solar-aware scheduling.">
   <link rel="canonical" href="https://alexandroschristinakis.github.io/projects/grongo/">
   <link rel="icon" href="../../assets/grongo-paw.png" type="image/png">
-  <link rel="stylesheet" href="../../styles.css?v=6">
+  <link rel="stylesheet" href="../../styles.css?v=7">
   <script type="module" src="mascot-viewer.js?v=4"></script>
 </head>
 <body id="top">
@@ -96,6 +96,35 @@
         <div><strong>8</strong><span>privacy checks in the taxonomy</span></div>
       </div>
       <p class="case-checks">The checks cover tracking before consent, logging personal data, sharing with third parties, data exposure, retention and minimisation, unencrypted storage, erasure rights, and special-category data.</p>
+      <figure class="solar-demo" id="solar-demo" aria-labelledby="solar-title">
+        <h3 id="solar-title">When should a code check run?</h3>
+        <fieldset>
+          <legend>Compare scheduling modes</legend>
+          <label><input type="radio" name="schedule" value="now"> Run on arrival</label>
+          <label><input type="radio" name="schedule" value="sun" checked> Wait for solar surplus</label>
+        </fieldset>
+        <div class="solar-timeline"><svg viewBox="0 0 920 266" role="img" aria-labelledby="solar-title" aria-describedby="solar-desc">
+      <desc id="solar-desc">With Run now, jobs run across the whole day, including at night. With Wait for sun, urgent jobs run at once while the others wait and run together as a batch around midday.</desc>
+      <rect class="solar-window" x="431" y="21" width="170" height="197" rx="9"/>
+      <path class="curve" d="M156 218 H307 C390 218 402 65 516 48 C624 61 648 218 725 218 H876 Z"/>
+      <path class="solar-axis" d="M156 218 H876"/>
+      <g class="solar-ticks"><path d="M156 218v6"/><text x="156" y="245" text-anchor="middle">00:00</text><path d="M246 218v6"/><text x="246" y="245" text-anchor="middle">03:00</text><path d="M336 218v6"/><text x="336" y="245" text-anchor="middle">06:00</text><path d="M426 218v6"/><text x="426" y="245" text-anchor="middle">09:00</text><path d="M516 218v6"/><text x="516" y="245" text-anchor="middle">12:00</text><path d="M606 218v6"/><text x="606" y="245" text-anchor="middle">15:00</text><path d="M696 218v6"/><text x="696" y="245" text-anchor="middle">18:00</text><path d="M786 218v6"/><text x="786" y="245" text-anchor="middle">21:00</text><path d="M876 218v6"/><text x="876" y="245" text-anchor="middle">24:00</text></g>
+      <text class="solar-label" x="516" y="36" text-anchor="middle">Simulated solar output</text>
+      <g class="urgent-jobs"><rect x="214" y="188" width="32" height="24" rx="5"/><rect x="782" y="188" width="32" height="24" rx="5"/></g>
+      <g class="now-jobs"><rect x="290" y="188" width="32" height="24" rx="5"/><rect x="418" y="188" width="32" height="24" rx="5"/><rect x="358" y="188" width="32" height="24" rx="5"/><rect x="467" y="188" width="32" height="24" rx="5"/></g>
+      <g class="sun-jobs">
+        <g class="solar-queue"><rect x="6" y="65" width="118" height="138" rx="10"/><text x="65" y="94" text-anchor="middle">Queue</text></g>
+        <g class="queue-jobs">
+          <rect x="49" y="108" width="32" height="21" rx="4"/><rect x="49" y="132" width="32" height="21" rx="4"/><rect x="49" y="156" width="32" height="21" rx="4"/>
+        </g>
+        <g class="batch-block"><rect x="447" y="179" width="138" height="34" rx="6"/><text x="516" y="201" text-anchor="middle">Queued jobs</text></g>
+      </g></svg></div>
+        <figcaption>
+          <strong>Illustrative solar day.</strong>
+          <span class="sun-jobs">Urgent checks run on arrival. Flexible checks wait in the queue and run together near midday.</span>
+          <span class="now-jobs">Every check runs on arrival, including those that arrive before sunrise or after sunset.</span>
+        </figcaption>
+      </figure>
       <div class="research-card case-eval">
         <div class="research-heading">
           <p class="eyebrow">Evaluation plan</p>

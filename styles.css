@@ -145,7 +145,8 @@ h2 { font-size: clamp(2.5rem,5.8vw,5rem); line-height: .96; letter-spacing: -.06
 .daina-preview { display: grid; align-items: center; padding: clamp(14px, 2.5vw, 30px); background: #e7eee6; }
 .daina-preview img { width: 100%; height: auto; border: 1px solid #c1cdc4; border-radius: 8px; box-shadow: 0 5px 16px #163c3020; }
 .daina-preview:focus-visible { outline-offset: -6px; }
-.grongo-art, .case-mascot { background: radial-gradient(ellipse at 51% 47%, #eaf5dd, #cadfc5); }
+.grongo-art { background: #e4efdc url('assets/grongo-meadow.webp') center bottom / cover no-repeat; }
+.case-mascot { background: radial-gradient(ellipse at 51% 47%, #eaf5dd, #cadfc5); }
 .project-featured .project-copy { justify-content: center; }
 .project-featured .text-link { margin-top: 0; }
 .award-photo { display: block; position: relative; flex: none; aspect-ratio: 4 / 3; background: var(--forest); }
@@ -200,6 +201,27 @@ h2 { font-size: clamp(2.5rem,5.8vw,5rem); line-height: .96; letter-spacing: -.06
 .case-metrics span { display: block; margin-top: 7px; color: var(--muted); }
 .case-checks { max-width: 76ch; }
 .case-eval { margin-top: 20px; }
+.solar-demo { margin: 24px 0; padding: clamp(16px, 3vw, 32px); background: #fbfbf5; border: 1px solid var(--line); border-radius: 16px; }
+.solar-demo h3 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.035em; }
+.solar-demo fieldset { display: flex; flex-wrap: wrap; gap: 0 18px; border: 0; padding: 0; margin: 12px 0; }
+.solar-demo legend, .solar-demo figcaption { color: var(--muted); line-height: 1.55; }
+.solar-demo label { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; cursor: pointer; }
+.solar-demo input { accent-color: var(--forest); }
+.solar-timeline svg { width: 100%; height: auto; display: block; }
+.solar-timeline text { fill: var(--ink); font-size: 15px; }
+.solar-window { fill: #fff0cf; }
+.solar-timeline .curve { fill: #ffda84; stroke: #ad802f; stroke-width: 2; }
+.solar-axis, .solar-ticks path { fill: none; stroke: var(--green); stroke-width: 1.5; }
+.solar-queue rect { fill: #e9efdf; stroke: var(--line); }
+.urgent-jobs { fill: var(--forest); }
+.queue-jobs rect, .now-jobs rect, .batch-block rect { fill: var(--lime); stroke: var(--green); }
+.solar-demo .now-jobs, .solar-demo:has(input[value="now"]:checked) .sun-jobs { display: none; }
+.solar-demo:has(input[value="now"]:checked) .now-jobs { display: inline; }
+@media (max-width: 640px) {
+  .solar-timeline text { font-size: 30px; }
+  .solar-timeline .solar-ticks text:nth-of-type(even), .solar-timeline .solar-label { display: none; }
+  .solar-timeline .batch-block text { font-size: 21px; }
+}
 
 @media (max-width: 720px) {
   .project-featured, .case-training, .case-steps, .case-finding { grid-template-columns: minmax(0, 1fr); }
