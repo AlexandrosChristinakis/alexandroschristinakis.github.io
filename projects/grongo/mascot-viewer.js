@@ -2,7 +2,7 @@ const button = document.querySelector('#open-mascot-viewer');
 const stage = document.querySelector('#mascot-stage');
 const status = document.querySelector('#mascot-status');
 const viewerModule = '../../assets/vendor/model-viewer.min.js';
-const modelUrl = document.querySelector('.mascot-actions [download]').href;
+const modelUrl = stage.dataset.modelSrc;
 
 button.hidden = false;
 button.addEventListener('click', loadModel);
@@ -52,5 +52,5 @@ async function loadModel() {
 function showError() {
   button.hidden = false;
   button.disabled = false;
-  status.textContent = 'The 3D viewer could not load. The model is available to download.';
+  status.textContent = 'The 3D viewer could not load. Select Explore in 3D to try again.';
 }
