@@ -2,7 +2,7 @@ const button = document.querySelector('#open-mascot-viewer');
 const stage = document.querySelector('#mascot-stage');
 const status = document.querySelector('#mascot-status');
 const viewerModule = '../../assets/vendor/model-viewer.min.js';
-const modelUrl = new URL('../../assets/grongo-research.glb', import.meta.url);
+const modelUrl = new URL('../../assets/grongo-inspector.glb', import.meta.url);
 
 button.hidden = false;
 button.addEventListener('click', loadModel);
@@ -14,12 +14,12 @@ async function loadModel() {
   try {
     await import(viewerModule);
     const viewer = document.createElement('model-viewer');
-    viewer.setAttribute('alt', 'Interactive 3D model of Grongo with a solar pack and compliance report');
+    viewer.setAttribute('alt', 'Interactive 3D model of Grongo wearing a cap with a shield and check mark');
     viewer.setAttribute('camera-controls', '');
     viewer.setAttribute('disable-zoom', '');
     viewer.setAttribute('touch-action', 'pan-y');
     viewer.setAttribute('interaction-prompt', 'none');
-    viewer.setAttribute('camera-orbit', '-18deg 79deg 105%');
+    viewer.setAttribute('camera-orbit', '-7deg 87deg 105%');
     viewer.setAttribute('field-of-view', '29deg');
     viewer.setAttribute('environment-image', 'neutral');
     viewer.setAttribute('shadow-intensity', '.55');
