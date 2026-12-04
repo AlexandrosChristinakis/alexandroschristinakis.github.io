@@ -8,7 +8,8 @@
   <meta name="description" content="A research project on offline privacy checks for source code, local policy retrieval and solar-aware scheduling.">
   <link rel="canonical" href="https://alexandroschristinakis.github.io/projects/grongo/">
   <link rel="icon" href="../../assets/grongo-paw.png" type="image/png">
-  <link rel="stylesheet" href="../../styles.css?v=4">
+  <link rel="stylesheet" href="../../styles.css?v=5">
+  <script type="module" src="mascot-viewer.js"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,7 +34,19 @@
           <span class="case-status">Model training planned</span>
         </div>
       </div>
-      <figure class="case-mascot"><img src="../../assets/grongo-mascot.webp" width="783" height="790" alt="Grongo, the green dinosaur mascot"></figure>
+      <figure class="research-mascot">
+        <div class="case-mascot" id="mascot-stage">
+          <img class="mascot-poster" src="../../assets/grongo-research.webp" width="960" height="960" alt="Grongo, the green dinosaur, wearing a solar panel and holding a compliance report">
+        </div>
+        <figcaption class="mascot-caption">
+          <span>Grongo · Research edition</span>
+          <div class="mascot-actions">
+            <button type="button" class="button" id="open-mascot-viewer" aria-controls="mascot-stage" hidden>Explore in 3D</button>
+            <a class="text-link" href="../../assets/grongo-research.glb" download>Download model <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="mascot-status" id="mascot-status" role="status"></p>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="section wrap" id="architecture" aria-labelledby="architecture-title">
