@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G.R.O.N.G.O | Product demo: add a repo, change a rule</title>
+<meta name="description" content="Interactive product demo: add a repository, change a policy rule and watch G.R.O.N.G.O re-check only what the change touches.">
+<meta name="theme-color" content="#f6f6ed">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../../assets/grongo-paw.png" type="image/png">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./demo.css?v=93">
+<link rel="stylesheet" href="./teamgrongo-mascot.css?v=84">
+<script src="./data/demo-data.js?v=94" defer></script>
+<script src="./teamgrongo-mascot-dialogue.js?v=84" defer></script>
+<script src="./teamgrongo-mascot.js?v=84" defer></script>
+<script src="./demo.js?v=94" defer></script>
+<script src="./vine-trail.js?v=95" defer></script>
+</head>
+<body id="top" class="demo-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead wrap"><a class="brand portfolio-brand" href="../../../" aria-label="Alexandros Christinakis, home"><img src="../../../assets/grongo-paw.png" width="40" height="40" alt="">Alexandros Christinakis</a>
+<nav aria-label="Demo steps" class="stepper" id="stepper">
+  <button type="button" data-step="add" aria-current="step"><i>1</i>Add a repo</button>
+  <button type="button" data-step="index" disabled><i>2</i>Index</button>
+  <button type="button" data-step="rule" disabled><i>3</i>Change a rule</button>
+  <button type="button" data-step="report" disabled><i>4</i>Report</button>
+</nav><span class="preview-pill">Product demo · recorded</span>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- STEP 1: add a repo -->
+<section class="demo-hero wrap" id="step-add" aria-labelledby="add-title">
+  <div class="add-copy">
+    <p class="eyebrow">University of Cyprus · Computer Science</p>
+    <h1 id="add-title">Add a repo.<em>Grongo will compliance-bite it.</em></h1>
+    <form class="repo-form" id="repo-form" autocomplete="off">
+      <label for="repo-input" class="sr-only">GitHub repository</label>
+      <span class="repo-prefix">github.com/</span>
+      <input id="repo-input" name="repo" placeholder="owner/repository" spellcheck="false" required>
+      <button class="button bite-button" type="submit"><span>Bite</span></button>
+    </form>
+    <p class="form-note" id="form-note" role="status"></p>
+    <div class="repo-chips" id="repo-chips" aria-label="Repositories wired into this demo"></div>
+  </div>
+  <div class="mascot-stage bite-stage" id="bite-stage">
+    <div class="stage-top"><span>GRONGO / 001</span><span id="grongo-coordinates">35° N · 33° E</span></div>
+    <button class="mascot-spinner" type="button" aria-label="Spin Grongo" aria-describedby="flip-tally">
+      <img class="mascot" id="bite-dino" src="../../../assets/grongo-compliance-inspector.png" alt="" width="1254" height="1254" fetchpriority="high" draggable="false">
+      <span class="stage-bottom">
+        <span id="flip-tally">Times flipped <strong id="flip-count">0</strong></span>
+        <span class="spin-control"><span aria-hidden="true">↻</span> Spin Grongo</span>
+      </span>
+    </button>
+    <div class="grongo-dialogue" aria-hidden="true">
+      <strong class="grongo-dialogue-title" hidden></strong>
+      <p class="grongo-dialogue-text"></p>
+    </div>
+    <p class="grongo-dialogue-status" role="status"></p>
+    <div class="bite-glow"></div>
+    <div class="jaw jaw-top"></div><div class="jaw jaw-bottom"></div>
+    <div class="crumbs" id="crumbs"></div>
+  </div>
+</section>
+
+<!-- STEP 2: index -->
+<section class="section index-section" id="step-index" hidden aria-labelledby="index-title">
+  <div class="wrap">
+    <div class="index-head">
+      <div>
+
+        <h2 id="index-title" class="index-line">02 <span class="dot">·</span> <span id="index-lead">Building the index of</span> <b id="index-repo" class="repo-wood">repo</b></h2>
+      </div>
+    </div>
+    <div class="index-board">
+      <div class="map-card">
+        <div class="map-bar"><span id="map-repo">repo</span><span id="map-phase">idle</span></div>
+        <svg id="index-map" viewBox="0 0 860 440" role="img" aria-labelledby="map-desc"><desc id="map-desc">A map of the repository's code chunks, grouped by privacy check area. Chunks touched by the changed rule light up, are re-embedded and re-checked; the rest are reused.</desc></svg>
+        <div class="map-legend"><span><i class="lg pass"></i>no issue</span><span><i class="lg issue"></i>possible issue</span><span><i class="lg hot"></i>re-checking</span><span><i class="lg cached"></i>reused from cache</span><span><i class="lg flip"></i>verdict flipped</span></div>
+      </div>
+      <aside class="side-col">
+        <div class="index-counters" id="index-counters">
+        <div><span class="stat-mini" id="c-chunks">0</span><small>chunks indexed</small></div>
+        <div><span class="stat-mini" id="c-recheck">0</span><small>re-checked</small></div>
+        <div><span class="stat-mini" id="c-reuse">0</span><small>reused from cache</small></div>
+        <div><span class="stat-mini" id="c-flips">0</span><small>verdicts flipped</small></div>
+      </div>
+        <div class="model-card" id="model-card">
+          <div class="model-chip"><span class="led"></span>G.R.O.N.G.O 7B · local GPU</div>
+          <div class="model-meter"><i id="model-meter"></i></div>
+          <p id="model-status">Waiting for work.</p>
+        </div>
+        <div class="cost-card" id="cost-card" hidden>
+          <p class="eyebrow">Prompts for this rule change</p>
+          <div class="cost-row"><span>Re-run everything</span><div class="cost-bar"><i id="cost-all"></i></div><b id="cost-all-n">0</b></div>
+          <div class="cost-row"><span>G.R.O.N.G.O, targeted</span><div class="cost-bar lime"><i id="cost-target"></i></div><b id="cost-target-n">0</b></div>
+          <p class="cost-note" id="cost-note"></p>
+        </div>
+        <ol class="log" id="log" aria-live="polite"></ol>
+        <div class="index-actions side-actions" id="index-actions"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: rule change -->
+<section class="section band rule-section" id="step-rule" hidden aria-labelledby="rule-title">
+  <div class="wrap">
+    <div class="section-intro">
+      <div><h2 id="rule-title" class="index-line">03 <span class="dot">·</span> Your policy moved: <b class="repo-wood">pick a change</b></h2></div>
+      <p class="intro-copy">Legal tightens a clause, or relaxes one. Pick a change. G.R.O.N.G.O does not re-read the whole repository: it finds only the code that the changed clause can touch.</p>
+    </div>
+    <div class="rule-grid" id="rule-grid"></div>
+  </div>
+</section>
+
+<!-- STEP 4: report -->
+<section class="section report-section" id="step-report" hidden aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="section-intro">
+      <div><h2 id="report-title" class="index-line">04 <span class="dot">·</span> <b class="repo-wood">Review report</b></h2></div>
+    </div>
+    <article class="g-report" id="g-report"></article>
+    <div class="report-actions" id="report-actions"></div>
+  </div>
+</section>
+
+<section class="wrap provenance" aria-label="About this demo">
+  <p><b>About this demo.</b> The demo uses pre-recorded repository results. Animation and timing are illustrative. The verdicts, cited lines and explanations are real G.R.O.N.G.O output, copied from two recorded runs in the research repository: <span id="prov-runs"></span>. G.R.O.N.G.O flags possible issues for a person to review. It is not legal advice.</p>
+  <a class="text-link" href="../">Read the G.R.O.N.G.O. case study <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+
+<footer class="footer tg-footer">
+  <div class="wrap tg-footer-content">
+    <a class="tg-footer-apple" href="../../../#contact"><img src="./assets/contact-apple.svg" alt="" width="300" height="188" loading="lazy"><strong>Get in touch</strong></a>
+    <p class="tg-footer-contact"><span>A research project at the University of Cyprus.</span></p>
+    <a class="tg-footer-top" href="#top"><span>Back to top <span aria-hidden="true">↑</span></span>
+      <svg class="tg-bee" viewBox="0 0 36 30" width="26" height="22" aria-hidden="true" focusable="false">
+        <g fill="#fff0cf" stroke="#c9b691" stroke-width=".75"><path class="tg-bee-wing" d="M18 14C9 12 7 6 10 4C14 2 18 7 19 13Z"/><path class="tg-bee-wing" d="M19 14C17 8 19 2 22 3C26 4 26 10 21 14Z"/></g>
+        <g transform="rotate(-16 18 18)"><path d="M7 18l-2 1 2 1" fill="none" stroke="#6d4c2d" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="17.5" cy="18" rx="10.4" ry="6.8" fill="#e9b451" stroke="#835c31" stroke-width="1"/><path d="M12 12.4c-2 3-2 7.5.3 11.4m4.9-12.5c-2 4-1.8 9.5.8 13.2" fill="none" stroke="#725033" stroke-width="2.3"/><path d="M21 13.6q2.2 0 3.4 1.2" fill="none" stroke="#ffdb85" stroke-width="1.2" stroke-linecap="round"/><path d="M25 13q.6-3 2.5-3.8m-.7 5q1.3-2.1 3.3-2.3" fill="none" stroke="#a37b50" stroke-width="1" stroke-linecap="round"/><circle cx="24.7" cy="17.2" r="1.05" fill="#3d3527"/></g>
+      </svg></a>
+  </div>
+</footer>
+</body>
+</html>

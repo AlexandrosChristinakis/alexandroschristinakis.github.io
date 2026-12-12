@@ -1,0 +1,40 @@
+/* Grongo's stage, copied from teamgrongo.com (styles.css?v=9) so the demo's Grongo is the same one. */
+.mascot-stage { position: relative; min-width: 0px; aspect-ratio: 1.27 / 1; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: url("./assets/grongo-meadow.png") center bottom / cover no-repeat rgb(222, 236, 217); color: var(--forest); }
+.mascot-spinner { position: absolute; z-index: 1; inset: 0px; padding: 0px; border: 0px; border-radius: inherit; background: transparent; color: inherit; cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; }
+.mascot-spinner:active { cursor: grabbing; }
+.mascot-spinner:focus-visible { outline: 2px dashed var(--forest); outline-offset: -5px; }
+.mascot { position: absolute; left: 16%; top: 12%; width: 68%; height: 72%; object-fit: contain; pointer-events: none; filter: hue-rotate(var(--dizzy-hue, 0deg)) drop-shadow(0 10px 13px #274f3860) drop-shadow(0 0 13px var(--dizzy-glow, transparent)); }
+.mascot-stage:has(.grongo-dialogue.is-visible) .mascot { scale: 0.79; translate: 0px -9%; }
+.grongo-dialogue { position: absolute; z-index: 2; inset: auto 6% 16%; padding: 8px 12px; border: 1px solid rgb(246, 246, 237); background: rgba(20, 40, 32, 0.96); color: rgb(255, 255, 255); font: 600 clamp(.68rem, 1.12vw, .9rem)/1.45 var(--mono); opacity: 0; transform: translateY(5px); pointer-events: none; }
+.grongo-dialogue.is-visible { opacity: 1; transform: none; }
+.grongo-dialogue-title { color: rgb(232, 202, 251); }
+.grongo-dialogue-text { white-space: pre-line; margin: 0; }
+.grongo-dialogue-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: no-preference) {
+  .mascot { transition: filter 0.6s, scale 0.22s, translate 0.22s; }
+  .grongo-dialogue { transition: opacity 0.22s, transform 0.22s; }
+  .mascot.is-wobbling { animation: 0.48s ease-in-out 0s 1 normal none running grongo-wobble; }
+  @keyframes grongo-wobble { 30% { transform: rotate(var(--dizzy-wobble)); } 70% { transform: rotate(calc(-.55 * var(--dizzy-wobble))); } }
+}
+.stage-top, .stage-bottom { display: flex; justify-content: space-between; gap: 12px; position: absolute; left: 5%; right: 5%; font: 700 clamp(.58rem, 1vw, .72rem)/1.3 var(--mono); letter-spacing: 0.09em; text-transform: none; }
+.stage-top { top: 6%; z-index: 2; pointer-events: none; }
+.stage-bottom { bottom: 5%; align-items: center; }
+#flip-tally { display: inline-flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 6px; background: rgba(246, 246, 237, 0.918); text-align: left; }
+#flip-count { font-size: 1.15em; font-variant-numeric: tabular-nums; }
+.spin-control { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: var(--lime); color: var(--ink); font: 800 clamp(0.72rem, 1.3vw, 0.9rem) / 1.3 "Segoe UI", Arial, sans-serif; letter-spacing: 0px; text-transform: none; white-space: nowrap; }
+.spin-control > span { font-size: 1.25em; }
+.mascot-spinner:hover .spin-control, .mascot-spinner:focus-visible .spin-control { background: rgb(236, 255, 169); }
+@media (max-width: 680px) { .mascot-stage { border-radius: 15px; } }
+
+/* demo glue: the stage keeps its bite jaws and crumbs on top */
+.bite-stage.mascot-stage { display: block; width: 100%; height: auto; min-height: 0; max-height: none; align-self: center; isolation: isolate; }
+.mascot-stage .jaw, .mascot-stage .crumbs, .mascot-stage .bite-glow { z-index: 3; pointer-events: none; }
+.mascot.munch { animation: munch .5s ease 3; }
+/* undo the showcase's older stage-label styles so the labels match teamgrongo.com */
+.mascot-stage .stage-top, .mascot-stage .stage-bottom > span { background: none; padding: 0; border-radius: 0; color: var(--forest); }
+.mascot-stage .stage-bottom > .spin-control { padding: 6px 12px; border-radius: 999px; background: var(--lime); color: var(--ink); }
+.mascot-spinner:hover .stage-bottom > .spin-control, .mascot-spinner:focus-visible .stage-bottom > .spin-control { background: rgb(236, 255, 169); }
+.mascot-stage #flip-tally { padding: 6px 8px; border-radius: 6px; background: rgba(246, 246, 237, 0.918); }
+
+/* hero columns sized like teamgrongo.com so Grongo's stage is the same width */
+@media(min-width:821px){.demo-hero{grid-template-columns:minmax(0,556fr) minmax(0,545fr);column-gap:clamp(48px,5.5vw,79px)}}
