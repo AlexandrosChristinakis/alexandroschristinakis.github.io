@@ -133,8 +133,9 @@
         <g>${caneBits(x0, top, h).replace('height', 'rx="3" height')}</g>${mark}${nodes}</g>`);
     };
     /* the vine twists tightly round the cane: crossing in front, then behind, all the way down */
-    const stemDown = (gx, y1, y2) => {
+    const stemDown = (gx, y1, y2, caneEnd = y2) => {
       const pitch = 30, R = compact ? 8 : 12;
+      if (caneEnd !== null && caneEnd - y1 >= 15) post(gx, y1, caneEnd);
       if (y2 - y1 < 15) return `M${gx} ${y1}L${gx} ${y2}`;
       let d = '';
       const outward = gx === gutL ? -1 : 1;
@@ -158,14 +159,15 @@
         if (!compact && k % 5 === 3) curls.push(`M${lx} ${ly}c${s * 6} 1 ${s * 10} -4 ${s * 8} -9c${-s * 1.5} -3.5 ${-s * 5.5} -3 ${-s * 5} 0c${s * .4} 2 ${s * 2.5} 2 ${s * 2.6} .2`);
         if (k % 7 === 5) leaves.push(`<g transform="translate(${lx + s * 4} ${ly + 3})"><path d="M0 0l${s * 3} 4" stroke="${STEM}" stroke-width=".9"/><ellipse cx="${s * 4}" cy="6.5" rx="3" ry="3.6" fill="#f4dde3" stroke="#c98fa0" stroke-width=".7"/><path d="M${s * 2} 5.2q${s * 2} -2 ${s * 4} 0" fill="none" stroke="#839e60" stroke-width="1"/></g>`);
       }
-      post(gx, y1, y2);
       return d;
     };
 
+    const ground = garden && garden.t + gardenHeight;
     let reportBranch;
     for (const ln of lines) {
       const gx = side === 'L' ? gutL : gutR, ex = side === 'L' ? ln.l : ln.r, dir = side === 'L' ? 1 : -1;
-      backD += stemDown(gx, cy, ln.y - 26);
+      const turnY = ln.y - 26;
+      backD += stemDown(gx, cy, turnY, ln.report && garden ? ground + 4 : turnY);
       // turn onto the line
       backD += `C${gx} ${ln.y - 6} ${gx + dir * 6} ${ln.y} ${ex} ${ln.y}`;
       const len = ln.r - ln.l, m = Math.max(4, Math.round(len / 118)), h = len / m;
@@ -188,13 +190,12 @@
 
     /* 4. plant the final canes at the base of the footer garden */
     if (garden) {
-      const ground = garden.t + gardenHeight;
       backD += stemDown(cx, cy, ground + 4);
       if (reportBranch) {
-        // Continue down the incoming side of the report as well as across its divider.
+        // The incoming cane is already drawn through to the garden. Wrap the vine around it.
         const { x, y } = reportBranch;
         rearD += `M${x} ${y - 26}V${y + 26}`;
-        backD += stemDown(x, y + 26, ground + 4);
+        backD += stemDown(x, y + 26, ground + 4, null);
       }
     } else {
       const s = side === 'L' ? 1 : -1;
