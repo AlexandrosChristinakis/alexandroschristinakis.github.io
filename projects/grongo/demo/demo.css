@@ -316,21 +316,18 @@ html:has(body.demo-page){--demo-zoom:.88;overflow-x:clip}
 .log::-webkit-scrollbar-thumb:hover{background:#c4a77a}
 .log::-webkit-scrollbar-button{display:none;height:0}
 
-/* vine section dividers (drawn by vine-divider.js) */
-.section:not(.band) > .wrap{border-top:0;position:relative}
-.vine-divider{position:absolute;left:0;top:-24px;pointer-events:none;overflow:visible;display:block}
-
-/* one vine for the page (vine-trail.js): sprouts at the repo bar, then weaves through every divider */
-.section:not(.band) > .wrap{border-top:1px solid var(--line);position:static}
-.vine-divider{display:none}
+/* Horizontal bamboo dividers and the vine around the GitHub form. */
+.demo-page :is(.index-section,.rule-section,.report-section) > .wrap{position:relative;padding-top:28px}
+.demo-page .rule-section{padding-top:28px;border-block-color:transparent}
+.bamboo-divider{position:absolute;top:0;left:0;width:100%;height:28px;transform:translateY(-50%);pointer-events:none;overflow:visible}
 .vine-trail{position:absolute;left:0;top:0;pointer-events:none;overflow:hidden}
 .vine-back{z-index:1}
 .vine-front{z-index:6}
 .demo-page .repo-form{position:relative;z-index:5}
 
 
-/* footer, as on teamgrongo.com: a flower garden strip, then the forest band; the page vine fizzles out in the garden */
-.tg-footer{background:var(--forest);color:#f5f9ed;margin-top:40px;padding:0}
+/* Footer garden above the forest band. */
+.tg-footer{background:linear-gradient(var(--forest),var(--forest)) bottom/100% calc(100% - clamp(76px,8vw,112px)) no-repeat;color:#f5f9ed;margin-top:40px;padding:0}
 .tg-footer::before{content:"";display:block;height:clamp(76px,8vw,112px);background:var(--paper) url("./assets/footer-garden.svg") center bottom/auto 100% repeat-x}
 .tg-footer-content{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:96px;padding-block:8px}
 .tg-footer-contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 10px;margin:0;color:#f5f9ed;font-size:clamp(.9rem,1.5vw,1.05rem);text-align:center}
@@ -347,11 +344,6 @@ html:has(body.demo-page){--demo-zoom:.88;overflow-x:clip}
 @keyframes tg-bee-wing{to{transform:scaleY(.7)}}
 @media(max-width:640px){.tg-footer-content{grid-template-columns:auto minmax(0,1fr);gap:4px 12px}.tg-footer-top{grid-column:1;justify-self:center}}
 @media(prefers-reduced-motion:reduce){.tg-bee,.tg-bee-wing{animation:none}}
-/* the vine dives under the garden: the footer (grass, flowers and band) sits in front of it */
-.tg-footer{position:relative;z-index:2}
-.tg-footer::before{background-color:transparent}
-/* the forest band starts below the garden strip, so the vine shows between the grass and goes in behind it */
-.tg-footer{background:linear-gradient(var(--forest),var(--forest)) bottom/100% calc(100% - clamp(76px,8vw,112px)) no-repeat}
 
 /* Download PDF: the report header button prints just the report, A4, via the browser's Save as PDF */
 .gr-head .gr-pdf{grid-area:1/2;min-height:38px;padding:6px 10px;font-size:.8rem;background:#fff;color:inherit;border:1px solid var(--report-rule);border-radius:0;white-space:nowrap}
@@ -360,7 +352,7 @@ html:has(body.demo-page){--demo-zoom:.88;overflow-x:clip}
   @page{size:A4;margin:14mm}
   html,body{background:#fff!important}
   html:has(body.demo-page){--demo-zoom:1}
-  body.demo-page > *:not(main), .vine-trail, .masthead, .tg-footer, .skip-link{display:none!important}
+  body.demo-page > *:not(main), .vine-trail, .bamboo-divider, .masthead, .tg-footer, .skip-link{display:none!important}
   main > section:not(#step-report){display:none!important}
   #step-report{display:block!important;padding:0!important;margin:0!important}
   #step-report .wrap{border:0!important;max-width:none!important;padding:0!important}
@@ -390,15 +382,10 @@ html:has(body.demo-page){--demo-zoom:.88;overflow-x:clip}
 /* centred legend, and the index buttons centred under the map card (not the whole board) */
 .map-legend{justify-content:center;margin-top:auto}
 
-/* vine residents: tiny idle animations */
-.vt-wing{transform-box:fill-box;transform-origin:100% 50%;animation:vt-flap 1.8s ease-in-out infinite}
-.vt-wing-r{transform-origin:0 50%}
-.vt-inch{animation:vt-inch 2.6s ease-in-out infinite}
+/* Ladybug on the bar vine. */
 .vt-crawl{animation:vt-crawl 7s ease-in-out infinite}
-@keyframes vt-flap{0%,60%,100%{transform:scaleX(1)}70%{transform:scaleX(.25)}80%{transform:scaleX(1)}88%{transform:scaleX(.35)}}
-@keyframes vt-inch{0%,100%{transform:translateX(0) scaleX(1)}45%{transform:translateX(3px) scaleX(.82)}}
 @keyframes vt-crawl{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
-@media(prefers-reduced-motion:reduce){.vt-wing,.vt-inch,.vt-crawl{animation:none}}
+@media(prefers-reduced-motion:reduce){.vt-crawl{animation:none}}
 
 /* the page sits at 88%: what 80% page + 110% browser zoom looked like, now at browser zoom 100% */
 html:has(body.demo-page){zoom:var(--demo-zoom)}
@@ -413,4 +400,3 @@ html:has(body.demo-page){scroll-padding-top:0}
 #rule-title.index-line,#report-title.index-line{font:700 clamp(.95rem,1.4vw,1.15rem)/1.4 var(--mono);letter-spacing:.02em;color:var(--green);margin:0 0 6px}
 .demo-page .rule-section .section-intro,.demo-page .report-section .section-intro{display:block;margin-bottom:22px}
 .demo-page .rule-section .intro-copy{font-size:.95rem;max-width:62ch;margin:0}
-.demo-page .report-section > .wrap{padding-top:28px}
