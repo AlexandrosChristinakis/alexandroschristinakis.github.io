@@ -48,7 +48,7 @@
     const garden = foot && page(foot, zoom);
     const gardenHeight = garden ? parseFloat(getComputedStyle(foot, '::before').height) || 100 : 0;
     const lines = dividers.filter(w => w.offsetParent !== null && getComputedStyle(w).borderTopWidth !== '0px')
-      .map(w => { const p = page(w, zoom); return { y: p.t, l: p.l, r: p.r }; })
+      .map(w => { const p = page(w, zoom); return { y: p.t, l: p.l, r: p.r, report: w.parentElement.id === 'step-report' }; })
       .filter(p => p.y > bar.b + 74)
       .sort((a, b) => a.y - b.y);
     const W = root.clientWidth / zoom, H = Math.ceil(garden?.b ?? document.body.offsetHeight);
@@ -162,6 +162,7 @@
       return d;
     };
 
+    let reportBranch;
     for (const ln of lines) {
       const gx = side === 'L' ? gutL : gutR, ex = side === 'L' ? ln.l : ln.r, dir = side === 'L' ? 1 : -1;
       backD += stemDown(gx, cy, ln.y - 26);
@@ -181,13 +182,20 @@
       // leave the line into the other gutter
       const og = side === 'L' ? gutR : gutL;
       rearD += `M${lx} ${ln.y}C${og - dir * 6} ${ln.y} ${og} ${ln.y + 6} ${og} ${ln.y + 26}`;
+      if (ln.report) reportBranch = { x: gx, y: ln.y };
       cx = og; cy = ln.y + 26; side = side === 'L' ? 'R' : 'L';
     }
 
-    /* 4. plant the final cane at the base of the footer garden */
+    /* 4. plant the final canes at the base of the footer garden */
     if (garden) {
       const ground = garden.t + gardenHeight;
       backD += stemDown(cx, cy, ground + 4);
+      if (reportBranch) {
+        // Continue down the incoming side of the report as well as across its divider.
+        const { x, y } = reportBranch;
+        rearD += `M${x} ${y - 26}V${y + 26}`;
+        backD += stemDown(x, y + 26, ground + 4);
+      }
     } else {
       const s = side === 'L' ? 1 : -1;
       rearD += `M${cx} ${cy}C${cx} ${cy + 22} ${cx + s * 14} ${cy + 30} ${cx + s * 16} ${cy + 20}`;
