@@ -24,6 +24,34 @@
   const wave = (x, y, dx, amp) => `C${x + dx * .36} ${y + amp * 1.33} ${x + dx * .64} ${y + amp * 1.33} ${x + dx} ${y}`;
   const stems = d => `<g fill="none" stroke-linecap="round"><path d="${d}" stroke="${SHADOW}" stroke-width="1" transform="translate(.8 .9)" opacity=".55"/><path d="${d}" stroke="${STEM}" stroke-width="1.9"/></g>`;
 
+  /* the small residents of the vine and the bamboo */
+  const CRITTERS = {
+    bird: `<g class="vt-bird">
+        <path d="M-15 -3q-6 2-9 7l7-2z" fill="#6f5a43"/>
+        <ellipse cx="-4" cy="-8" rx="12" ry="8.5" fill="#8a6d50"/>
+        <ellipse cx="-2" cy="-5" rx="8" ry="5.5" fill="#e9c9a1"/>
+        <path d="M-12 -10q6-5 12-1q-5 4-12 1z" fill="#6f5a43"/>
+        <g class="vt-bird-head"><circle cx="7" cy="-15" r="6.5" fill="#8a6d50"/><circle cx="9" cy="-12.5" r="3.4" fill="#d9714f"/>
+        <circle cx="9.2" cy="-16.5" r="1.3" fill="#2b2620"/><circle cx="9.6" cy="-16.9" r=".4" fill="#fff"/><path d="M13 -15l4.5 1.4-4.5 1.2z" fill="#d6a24a"/></g>
+        <path d="M-6 0v4M-1 0v4" stroke="#6f5a43" stroke-width="1.1" stroke-linecap="round"/></g>`,
+    ladybug: `<g class="vt-crawl"><ellipse cx="0" cy="0" rx="4.6" ry="3.8" fill="#c4533a"/><path d="M0 -3.8v7.6" stroke="#3a2a22" stroke-width=".6"/>
+        <circle cx="4.6" cy="0" r="2.1" fill="#2f2924"/><circle cx="-1.8" cy="-1.6" r=".8" fill="#2f2924"/><circle cx="1.7" cy="1.5" r=".8" fill="#2f2924"/><circle cx="-2" cy="1.8" r=".6" fill="#2f2924"/></g>`,
+    caterpillar: `<g class="vt-inch">${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${-i * 4.2}" cy="${i % 2 ? -.8 : 0}" r="${i ? 3 : 3.4}" fill="${i ? (i % 2 ? '#9cb85c' : '#8aa84f') : '#a9c468'}" stroke="#6f8c3c" stroke-width=".5"/>`).join('')}
+        <circle cx="1.2" cy="-.9" r=".7" fill="#2b2620"/><path d="M1 -3l1.5-2.5M-1 -3.2l.2-2.8" stroke="#6f8c3c" stroke-width=".6" stroke-linecap="round"/></g>`,
+    snail: `<g class="vt-slide"><path d="M-9 2q8 2.5 20 0q1-3-2-3.5l-15 .3z" fill="#c9b89a"/><path d="M9 -1q2-4 1-7M11 -1q3-3 3.5-6" stroke="#b29f80" stroke-width=".8" fill="none" stroke-linecap="round"/>
+        <circle cx="-1" cy="-5" r="7" fill="#b07c4c"/><path d="M-1 -5m-4.8 0a4.8 4.8 0 1 0 4.8-4.8a3 3 0 1 0 1.5 4.5" fill="none" stroke="#7d5330" stroke-width="1"/></g>`,
+    butterfly: `<g><g class="vt-wing"><path d="M0 0q-11-14-15-6q-2 7 15 6z" fill="#e8b04c" stroke="#9a6232" stroke-width=".6"/><path d="M0 0q-9 9-12 4q-1-5 12-4z" fill="#f0c977" stroke="#9a6232" stroke-width=".6"/><circle cx="-10" cy="-6" r="1.4" fill="#fff6dc"/></g>
+        <g class="vt-wing vt-wing-r"><path d="M0 0q11-14 15-6q2 7-15 6z" fill="#e8b04c" stroke="#9a6232" stroke-width=".6"/><path d="M0 0q9 9 12 4q1-5-12-4z" fill="#f0c977" stroke="#9a6232" stroke-width=".6"/><circle cx="10" cy="-6" r="1.4" fill="#fff6dc"/></g>
+        <ellipse cx="0" cy="1" rx="1.3" ry="5" fill="#4a3826"/><path d="M0 -3q-2-4-4-5M0 -3q2-4 4-5" stroke="#4a3826" stroke-width=".6" fill="none"/></g>`,
+  };
+  const put = (x, y, name, flip = 1, rot = 0) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${flip} 1)">${CRITTERS[name]}</g>`;
+  // which residents sit on which divider, and where along it (0 to 1)
+  const DIVIDER_CRITTERS = {
+    'step-index': [['snail', .62, 9, -1], ['ladybug', .21, 9.5, 1]],
+    'step-rule': [['caterpillar', .34, 7.5, 1], ['bird', .86, 9, -1]],
+    'step-report': [['butterfly', .74, 2, 1], ['ladybug', .4, 9.5, -1]],
+  };
+
   function drawBar() {
     const root = document.documentElement;
     const zoom = parseFloat(getComputedStyle(root).zoom) || 1;
@@ -71,11 +99,10 @@
       x -= hw;
     }
 
-    const ladybug = `<g class="vt-crawl"><ellipse cx="0" cy="0" rx="4.6" ry="3.8" fill="#c4533a"/><path d="M0 -3.8v7.6" stroke="#3a2a22" stroke-width=".6"/>
-        <circle cx="4.6" cy="0" r="2.1" fill="#2f2924"/><circle cx="-1.8" cy="-1.6" r=".8" fill="#2f2924"/><circle cx="1.7" cy="1.5" r=".8" fill="#2f2924"/><circle cx="-2" cy="1.8" r=".6" fill="#2f2924"/></g>`;
     back.innerHTML = stems(backD) + leaves.join('');
     front.innerHTML = (frontD ? stems(frontD) : '') +
-      `<g transform="translate(${bar.l + bar.w * .3} ${bot + 6})">${ladybug}</g>`;
+      put(bar.l + bar.w * .3, bot + 6, 'ladybug') +
+      put(bar.l + 20 + hw * ((n - 1) % 2 ? n - 2 : n - 1) + hw * .5, top - 11, 'bird'); // perched on a crest of the vine
   }
 
   function drawDivider(divider) {
@@ -113,7 +140,8 @@
       </defs>
       <rect x="2" y="11" width="${width - 4}" height="${caneHeight}" rx="5" fill="#5b4a1d" opacity=".12"/>
       <rect class="bamboo-cane" x="1" y="${caneTop}" width="${width - 2}" height="${caneHeight}" rx="5" fill="url(#${wood})"/>
-      ${stems(vine)}${crossings.join('')}${nodes.join('')}${leaves.join('')}`;
+      ${stems(vine)}${crossings.join('')}${nodes.join('')}${leaves.join('')}
+      ${(DIVIDER_CRITTERS[id] || []).map(([name, at, y, flip]) => put(width * at, y, name, flip)).join('')}`;
   }
 
   let frame = 0, lastBarLayout;
