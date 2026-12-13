@@ -312,11 +312,8 @@ html:has(body.demo-page){--demo-zoom:.88;overflow-x:clip}
 .log::-webkit-scrollbar-button{display:none;height:0}
 
 /* Pressed leaves mark the demo steps. The vine stays at the GitHub form. */
-.demo-page :is(.index-section,.rule-section,.report-section) > .wrap{position:relative;padding-top:28px}
+.demo-page :is(.index-section,.rule-section,.report-section) > .wrap{position:relative;padding-top:34px}
 .demo-page .rule-section{padding-top:28px;border-block-color:transparent}
-.index-line{--leaf-rule:clamp(34px,5vw,76px);position:relative}
-.index-line::before{content:"";display:inline-block;width:var(--leaf-rule);height:1px;margin-inline-end:.85em;vertical-align:.32em;background:linear-gradient(to right,#a9ae92 0 calc(100% - 9px),transparent calc(100% - 9px))}
-.index-line::after{content:"";position:absolute;left:calc(var(--leaf-rule) - 13px);top:.69em;width:13px;height:7px;transform:translateY(-50%) rotate(-23deg);border-radius:78% 12% 78% 12%;background:linear-gradient(176deg,transparent 43%,#dde3c6 44% 53%,transparent 54%),linear-gradient(145deg,#9aa87b,#798e62);pointer-events:none}
 .vine-trail{position:absolute;left:0;top:0;pointer-events:none;overflow:hidden}
 .vine-back{z-index:1}
 .vine-front{z-index:6}
@@ -463,3 +460,14 @@ html:has(body.demo-page){scroll-padding-top:0}
 .deck-stage > .sheet.pos-0::after{background:var(--lime,#ddf88b);color:var(--forest,#183b32);box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--forest,#183b32),0 4px 10px #15282130}
 .deck-stage > .sheet .gr-pdf{margin-right:46px}
 @media print{.deck-stage > .sheet::after{display:none}.deck-stage > .sheet .gr-pdf{margin-right:0}}
+
+/* pressed-leaf dividers between the demo steps (drawn by vine-trail.js) */
+.leaf-divider{position:absolute;top:0;left:0;width:100%;height:34px;transform:translateY(-50%);pointer-events:none;overflow:visible}
+.vt-wing{transform-box:fill-box;transform-origin:100% 50%;animation:vt-flap 1.8s ease-in-out infinite}
+.vt-wing-r{transform-origin:0 50%}
+.vt-inch{animation:vt-inch 2.6s ease-in-out infinite}
+.vt-slide{animation:vt-crawl 14s ease-in-out infinite}
+@keyframes vt-flap{0%,60%,100%{transform:scaleX(1)}70%{transform:scaleX(.25)}80%{transform:scaleX(1)}88%{transform:scaleX(.35)}}
+@keyframes vt-inch{0%,100%{transform:translateX(0) scaleX(1)}45%{transform:translateX(3px) scaleX(.82)}}
+@media(prefers-reduced-motion:reduce){.vt-wing,.vt-inch,.vt-slide{animation:none}}
+@media print{.leaf-divider{display:none!important}}

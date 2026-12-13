@@ -1,4 +1,4 @@
-/* Decorative vine and its residents around the GitHub form. */
+/* Decorative vine around the GitHub form, and the leafy dividers between the demo steps, with their residents. */
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const STEM = '#648751', SHADOW = '#9baa78';
@@ -15,6 +15,8 @@
   };
   const back = svg(document.body, 'vine-trail vine-back');
   const front = svg(document.body, 'vine-trail vine-front');
+  const dividers = [...document.querySelectorAll('#step-index > .wrap, #step-rule > .wrap, #step-report > .wrap')]
+    .map(wrap => ({ wrap, art: svg(wrap, 'leaf-divider'), id: wrap.parentElement.id, width: 0 }));
 
   const leaf = (x, y, rot, shade = STEM, scale = 1.15) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${scale})">
       <path d="M0 0C2-5 10-7 14-5C12 2 4 4 0 0Z" fill="${shade}"/>
@@ -22,7 +24,7 @@
   const wave = (x, y, dx, amp) => `C${x + dx * .36} ${y + amp * 1.33} ${x + dx * .64} ${y + amp * 1.33} ${x + dx} ${y}`;
   const stems = d => `<g fill="none" stroke-linecap="round"><path d="${d}" stroke="${SHADOW}" stroke-width="1" transform="translate(.8 .9)" opacity=".55"/><path d="${d}" stroke="${STEM}" stroke-width="1.9"/></g>`;
 
-  /* The two residents of the bar vine. */
+  /* The small residents of the vines. */
   const CRITTERS = {
     bird: `<g class="vt-bird">
         <path d="M-15 -3q-6 2-9 7l7-2z" fill="#6f5a43"/>
@@ -34,8 +36,63 @@
         <path d="M-6 0v4M-1 0v4" stroke="#6f5a43" stroke-width="1.1" stroke-linecap="round"/></g>`,
     ladybug: `<g class="vt-crawl"><ellipse cx="0" cy="0" rx="4.6" ry="3.8" fill="#c4533a"/><path d="M0 -3.8v7.6" stroke="#3a2a22" stroke-width=".6"/>
         <circle cx="4.6" cy="0" r="2.1" fill="#2f2924"/><circle cx="-1.8" cy="-1.6" r=".8" fill="#2f2924"/><circle cx="1.7" cy="1.5" r=".8" fill="#2f2924"/><circle cx="-2" cy="1.8" r=".6" fill="#2f2924"/></g>`,
+    caterpillar: `<g class="vt-inch">${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${-i * 4.2}" cy="${i % 2 ? -.8 : 0}" r="${i ? 3 : 3.4}" fill="${i ? (i % 2 ? '#9cb85c' : '#8aa84f') : '#a9c468'}" stroke="#6f8c3c" stroke-width=".5"/>`).join('')}
+        <circle cx="1.2" cy="-.9" r=".7" fill="#2b2620"/><path d="M1 -3l1.5-2.5M-1 -3.2l.2-2.8" stroke="#6f8c3c" stroke-width=".6" stroke-linecap="round"/></g>`,
+    snail: `<g class="vt-slide"><path d="M-9 2q8 2.5 20 0q1-3-2-3.5l-15 .3z" fill="#c9b89a"/><path d="M9 -1q2-4 1-7M11 -1q3-3 3.5-6" stroke="#b29f80" stroke-width=".8" fill="none" stroke-linecap="round"/>
+        <circle cx="-1" cy="-5" r="7" fill="#b07c4c"/><path d="M-1 -5m-4.8 0a4.8 4.8 0 1 0 4.8-4.8a3 3 0 1 0 1.5 4.5" fill="none" stroke="#7d5330" stroke-width="1"/></g>`,
+    butterfly: `<g><g class="vt-wing"><path d="M0 0q-11-14-15-6q-2 7 15 6z" fill="#e8b04c" stroke="#9a6232" stroke-width=".6"/><path d="M0 0q-9 9-12 4q-1-5 12-4z" fill="#f0c977" stroke="#9a6232" stroke-width=".6"/><circle cx="-10" cy="-6" r="1.4" fill="#fff6dc"/></g>
+        <g class="vt-wing vt-wing-r"><path d="M0 0q11-14 15-6q2 7-15 6z" fill="#e8b04c" stroke="#9a6232" stroke-width=".6"/><path d="M0 0q9 9 12 4q1-5-12-4z" fill="#f0c977" stroke="#9a6232" stroke-width=".6"/><circle cx="10" cy="-6" r="1.4" fill="#fff6dc"/></g>
+        <ellipse cx="0" cy="1" rx="1.3" ry="5" fill="#4a3826"/><path d="M0 -3q-2-4-4-5M0 -3q2-4 4-5" stroke="#4a3826" stroke-width=".6" fill="none"/></g>`,
   };
-  const put = (x, y, name) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${CRITTERS[name]}</g>`;
+  // who sits on which divider, and where along it (0 to 1); y is relative to the stem
+  const DIVIDER_CRITTERS = {
+    'step-index': [['snail', .7, -1.5, -1], ['ladybug', .22, -2.6, 1]],
+    'step-rule': [['caterpillar', .3, -3, 1], ['bird', .82, -.5, -1]],
+    'step-report': [['butterfly', .66, -16, 1], ['ladybug', .38, -2.6, -1]],
+  };
+  const put = (x, y, name, flip = 1) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${flip} 1)">${CRITTERS[name]}</g>`;
+
+  /* A pressed-leaf divider: one slender stem across the section, thinning out at both ends,
+     with leaves in loose alternating pairs, a few buds, and a small sprig in the middle. */
+  function drawDivider(divider) {
+    const { wrap, art, id } = divider;
+    const width = wrap.clientWidth;
+    if (width < 40 || width === divider.width) return;
+    divider.width = width;
+    const H = 34, mid = 17;
+    art.setAttribute('viewBox', `0 0 ${width} ${H}`);
+    const fade = `leaf-fade-${id}`;
+    // the stem: a long, low wave so it reads as hand-drawn rather than ruled
+    const n = Math.max(3, Math.round(width / 260)), step = width / n;
+    let d = `M0 ${mid}`;
+    for (let i = 0; i < n; i++) d += wave(i * step, mid, step, i % 2 ? 1.6 : -1.6);
+    // leaves: alternate above and below, leaning the way the stem grows (out from the middle)
+    const leaves = [], buds = [];
+    const gap = 34;
+    for (let x = 26, i = 0; x < width - 26; x += gap + (i * 11) % 19, i++) {
+      if (Math.abs(x - width / 2) < 34) continue;                      // leave room for the sprig
+      const t = x / width, edge = Math.min(t, 1 - t);                  // 0 at the ends, .5 in the middle
+      const size = .7 + Math.min(edge, .3) * 1.6;                     // smaller towards the ends
+      const up = i % 2 === 0, out = x < width / 2 ? -1 : 1;            // grow outwards from the centre
+      const rot = out > 0 ? (up ? -38 : 38) : (up ? -142 : 142);
+      const y = mid + Math.sin(x / step * Math.PI) * 1.2;
+      const shade = i % 3 === 0 ? '#839e60' : i % 3 === 1 ? STEM : '#9aac78';
+      leaves.push(leaf(x, y, rot + (i % 4) * 3, shade, size));
+      if (i % 5 === 3) buds.push(`<circle cx="${(x + out * 9).toFixed(1)}" cy="${(y + (up ? 3 : -3)).toFixed(1)}" r="1.6" fill="#d8c27a"/>`);
+    }
+    // the sprig in the middle: three leaves fanning up and a pair of small berries
+    const c = width / 2;
+    const sprig = `<g transform="translate(${c.toFixed(1)} ${mid})">
+        <path d="M0 0C-1-5 0-9 2-12" fill="none" stroke="${STEM}" stroke-width="1.3" stroke-linecap="round"/>
+        ${leaf(1.6, -11, -100, '#839e60', 1.05)}${leaf(.4, -6, -150, STEM, .95)}${leaf(.8, -5, -30, '#9aac78', .95)}
+        <circle cx="-4" cy="3.2" r="2.1" fill="#c4533a"/><circle cx="-.6" cy="4.4" r="1.8" fill="#d9714f"/></g>`;
+    const residents = (DIVIDER_CRITTERS[id] || []).map(([name, at, dy, flip]) => put(width * at, mid + dy, name, flip)).join('');
+    art.innerHTML = `<defs><linearGradient id="${fade}" x1="0" x2="${width}" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+        <stop stop-color="${STEM}" stop-opacity="0"/><stop offset=".08" stop-color="${STEM}"/><stop offset=".92" stop-color="${STEM}"/><stop offset="1" stop-color="${STEM}" stop-opacity="0"/></linearGradient></defs>
+      <path d="${d}" fill="none" stroke="${SHADOW}" stroke-width="1" transform="translate(.6 .9)" opacity=".4"/>
+      <path d="${d}" fill="none" stroke="url(#${fade})" stroke-width="1.5" stroke-linecap="round"/>
+      ${leaves.join('')}${buds.join('')}${sprig}${residents}`;
+  }
   function drawBar() {
     const root = document.documentElement;
     const zoom = parseFloat(getComputedStyle(root).zoom) || 1;
@@ -95,10 +152,11 @@
     frame = requestAnimationFrame(() => {
       frame = 0;
       drawBar();
+      dividers.forEach(drawDivider);
     });
   };
   const observer = new ResizeObserver(schedule);
-  for (const element of [form, form.closest('.wrap')]) {
+  for (const element of [form, form.closest('.wrap'), ...dividers.map(({ wrap }) => wrap)]) {
     if (element) observer.observe(element);
   }
   addEventListener('resize', schedule);
