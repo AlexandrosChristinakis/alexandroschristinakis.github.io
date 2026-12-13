@@ -144,23 +144,16 @@
     S.busy = true;
     const stage = $('#scan-stage');
     const note = $('#form-note');
-    note.textContent = `Scanning ${name}…`;
+    $('.grongo-dialogue').classList.remove('is-visible');
+    note.textContent = `Checking ${name}…`;
     note.dataset.scanning = '';
     if (!reduce) {
       const bounds = stage.getBoundingClientRect();
       const lenses = bounds.top + bounds.height * .48;
       if (lenses > innerHeight - 36 || lenses < headerHeight()) frame(stage);
-      $('#scan-readout').textContent = name;
-      const phase = $('#scan-phase');
-      phase.textContent = 'Checking';
       stage.classList.add('scanning');
-      await wait(620);
-      stage.classList.add('scan-seated');
       await wait(1050);
-      phase.textContent = 'Ready to index';
-      stage.classList.add('scan-locked');
-      await wait(380);
-      stage.classList.remove('scanning', 'scan-seated', 'scan-locked');
+      stage.classList.remove('scanning');
     }
     note.textContent = '';
     delete note.dataset.scanning;
