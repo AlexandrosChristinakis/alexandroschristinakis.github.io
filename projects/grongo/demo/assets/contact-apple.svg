@@ -8,12 +8,6 @@
     <path id="grass" d="M0 0C-6-7-10-10-14-10C-12-5-8-2-6 0ZM2 0C-3-12-8-18-13-19C-11-10-7-4-4 0ZM4 0C4-11 9-20 13-22C15-13 10-5 8 0ZM8 0C14-9 20-12 24-11C22-6 16-2 13 0Z"/>
   </defs>
   <ellipse cx="174" cy="171" rx="107" ry="8" fill="#102f28" opacity=".65"/>
-  <path d="M28 167C30 151 39 146 50 142C65 137 65 124 68 114C71 103 78 99 86 102" fill="none" stroke="#f4ad89" stroke-width="14" stroke-linecap="round"/>
-  <path d="m31 153 8 6m0-16 7 8m5-13 6 8m4-16 7 4m-4-14 8 2" fill="none" stroke="#e99175" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M69 112C69 100 79 94 88 98C95 101 94 108 88 112C82 116 73 116 69 112Z" fill="#ffc19c"/>
-  <circle cx="85" cy="103" r="1.65" fill="#372b23"/>
-  <circle cx="79" cy="109" r="2.7" fill="#ed997d"/>
-  <path d="M87 107q3 2 5-1" fill="none" stroke="#8b4d3c" stroke-width="1.2" stroke-linecap="round"/>
   <path d="M180 60C161 61 148 48 128 51C98 54 84 78 88 107C92 137 111 164 138 170C155 174 167 166 181 166C194 166 207 174 223 170C249 164 267 139 270 110C272 97 270 87 265 78C258 83 251 78 251 72C243 75 237 70 238 63C231 64 226 59 227 52C211 47 197 59 180 60Z" fill="url(#apple)"/>
   <path d="M90 106C96 134 116 154 141 157C158 159 168 154 182 154C199 154 208 160 224 156C248 150 262 133 270 112C265 142 248 164 223 170C207 174 194 166 181 166C167 166 155 174 138 170C111 164 92 137 90 106Z" fill="#b9342a" opacity=".28"/>
   <path d="M227 52C225 58 231 64 238 63C237 70 243 75 251 72C251 78 258 83 265 78C262 86 253 88 247 80C239 82 232 76 232 70C224 69 221 59 227 52Z" fill="#ffe9b9"/>
@@ -23,7 +17,7 @@
   <path d="M178 49C193 36 209 27 226 17M193 37l3-14m3 10 14 3m-27 7 14 3" fill="none" stroke="#587949" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M107 75q6-9 16-12" fill="none" stroke="#ffb29a" stroke-width="8" stroke-linecap="round" opacity=".84"/>
   <circle cx="132" cy="61" r="3.5" fill="#ffb29a" opacity=".84"/>
-  <path d="M134 135Q179 123 232 132M57 85l-8-3m15-3-5-8m15 4-2-9m200 82q5-4 8-10m0 15q5-4 8-10" fill="none" stroke="#ffd66d" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M134 135Q179 123 232 132M272 148q5-4 8-10m0 15q5-4 8-10" fill="none" stroke="#ffd66d" stroke-width="3.5" stroke-linecap="round"/>
   <g fill="#799a5b">
     <use href="#grass" x="27" y="171"/>
     <use href="#grass" x="108" y="171"/>
