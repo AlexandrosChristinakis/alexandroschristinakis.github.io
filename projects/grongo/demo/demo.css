@@ -456,8 +456,8 @@ html:has(body.demo-page){scroll-padding-top:0}
 
 /* each sheet carries its number, as a small stamp in the top-right corner */
 .deck-stage > .sheet{position:relative}
-.deck-stage > .sheet .gr-pdf{margin-right:84px}
-@media print{.deck-stage > .sheet{background-image:none!important}.deck-stage > .sheet .gr-pdf{margin-right:0}}
+.deck-stage > .sheet .gr-pdf{margin-right:0}.deck-stage > .sheet .gr-logo{margin-left:max(0px,calc(100px - var(--report-inset)))}
+@media print{.deck-stage > .sheet{background-image:none!important}.deck-stage > .sheet .gr-logo{margin-left:0}}
 
 /* pressed-leaf dividers between the demo steps (drawn by vine-trail.js) */
 .leaf-divider{position:absolute;top:0;left:0;width:100%;height:34px;transform:translateY(-50%);pointer-events:none;overflow:visible}
@@ -471,7 +471,7 @@ html:has(body.demo-page){scroll-padding-top:0}
 @media print{.leaf-divider{display:none!important}}
 
 /* every sheet is an A4 page (1 : 1.414); the front one scrolls inside its own page */
-.deck-stage > .sheet{aspect-ratio:210/297;height:auto;align-self:start;background-repeat:no-repeat;background-position:right 12px top 12px;background-size:82px 82px}
+.deck-stage > .sheet{aspect-ratio:210/297;height:auto;align-self:start;background-repeat:no-repeat;background-position:left 12px top 12px;background-size:82px 82px}
 .deck-stage > .sheet[data-num="1"]{background-image:url("./assets/report-badge-1.png")}
 .deck-stage > .sheet[data-num="2"]{background-image:url("./assets/report-badge-2.png")}
 .deck-stage > .sheet[data-num="3"]{background-image:url("./assets/report-badge-3.png")}
