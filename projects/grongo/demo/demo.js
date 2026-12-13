@@ -647,6 +647,7 @@
 
     setStep('report', { enable: ['report'] });
     go('#step-report');
+    setTimeout(measureDeck, 60);
     const acts = [['Review another repository', () => { setStep('add'); $('#repo-input').value = ''; $('#step-add').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); $('#repo-input').focus({ preventScroll: true }); }, 'ghost']];
     if (r.kind === 'bench') acts.unshift(['Change another rule', () => { setStep('rule'); go('#step-rule'); document.querySelectorAll('.rule-card').forEach(c => c.classList.remove('picked-away', 'chosen')); }]);
     else acts.unshift(['Try a rule change on FederatedAI/FATE', () => { $('#repo-input').value = 'FederatedAI/FATE'; window.scrollTo({ top: 0 }); $('#repo-form').requestSubmit(); }]);
@@ -795,8 +796,10 @@
     measureDeck();
   }
   function measureDeck() {
-    const front = sheets()[deck.order[0]];
-    $('#report-deck').style.setProperty('--deck-h', front.scrollHeight + 'px');
+    // the sheets behind take the front sheet's exact height; skip while the section is hidden (it measures 0)
+    const h = sheets()[deck.order[0]].offsetHeight;
+    if (h) $('#report-deck').style.setProperty('--deck-h', h + 'px');
+    else if (!$('#step-report').hidden) requestAnimationFrame(() => setTimeout(measureDeck, 120)); // section just revealed: measure once it has a size
   }
   async function deckShow(idx, animate = true) {
     if (deck.busy || deck.order[0] === idx) { if (!animate) deckLayout(); return; }

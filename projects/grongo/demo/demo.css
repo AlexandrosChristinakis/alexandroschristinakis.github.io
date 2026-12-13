@@ -405,13 +405,13 @@ html:has(body.demo-page){scroll-padding-top:0}
 .deck-tabs button:hover{transform:translateY(-1px);border-color:#b9c9ae}
 .deck-tabs button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
 .deck-tabs button[aria-pressed=true] i{background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.deck-stage{display:grid;padding:40px clamp(0px,12vw,190px) 90px;isolation:isolate}
-.deck-stage > .sheet{grid-area:1/1;width:100%;transform-origin:50% 135%;transition:transform .62s cubic-bezier(.22,1.15,.36,1),box-shadow .4s,filter .4s}
+.deck-stage{display:grid;padding:24px clamp(0px,12vw,190px) 90px;isolation:isolate}
+.deck-stage > .sheet{grid-area:1/1;width:100%;transform-origin:50% 100%;transition:transform .62s cubic-bezier(.22,1.15,.36,1),box-shadow .4s,filter .4s}
 .deck-stage > .sheet.pos-0{z-index:3;transform:none}
-.deck-stage > .sheet.pos-1{z-index:2;height:var(--deck-h);overflow:hidden;cursor:pointer;transform:translateX(-6%) rotate(-8deg);box-shadow:-6px 10px 24px #15282118}
-.deck-stage > .sheet.pos-2{z-index:1;height:var(--deck-h);overflow:hidden;cursor:pointer;transform:translateX(6%) rotate(8deg);box-shadow:6px 10px 24px #15282118}
-.deck-stage > .sheet.pos-1:hover{transform:translateX(-8%) rotate(-10deg)}
-.deck-stage > .sheet.pos-2:hover{transform:translateX(8%) rotate(10deg)}
+.deck-stage > .sheet.pos-1{z-index:2;align-self:end;height:calc(var(--deck-h) - 84px);overflow:hidden;cursor:pointer;box-sizing:border-box;transform:translate(-7%,-12px) rotate(-6deg);box-shadow:-6px 10px 24px #15282118}
+.deck-stage > .sheet.pos-2{z-index:1;align-self:end;height:calc(var(--deck-h) - 84px);overflow:hidden;cursor:pointer;box-sizing:border-box;transform:translate(7%,-12px) rotate(6deg);box-shadow:6px 10px 24px #15282118}
+.deck-stage > .sheet.pos-1:hover{transform:translate(-9%,-16px) rotate(-7.5deg)}
+.deck-stage > .sheet.pos-2:hover{transform:translate(9%,-16px) rotate(7.5deg)}
 /* pulled out of the stack, to its own side, before sliding to the front */
 .deck-stage > .sheet.pos-1.pulled{transform:translateX(-30%) rotate(-16deg);transition-duration:.3s;transition-timing-function:cubic-bezier(.3,.7,.4,1)}
 .deck-stage > .sheet.pos-2.pulled{transform:translateX(30%) rotate(16deg);transition-duration:.3s;transition-timing-function:cubic-bezier(.3,.7,.4,1)}
