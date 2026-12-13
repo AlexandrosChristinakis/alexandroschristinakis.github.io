@@ -151,9 +151,14 @@
       const lenses = bounds.top + bounds.height * .48;
       if (lenses > innerHeight - 36 || lenses < headerHeight()) frame(stage);
       $('#scan-readout').textContent = name;
+      const phase = $('#scan-phase');
+      phase.textContent = 'Checking';
       stage.classList.add('scanning');
-      await wait(1100);
-      stage.classList.remove('scanning');
+      await wait(1320);
+      phase.textContent = 'Ready to index';
+      stage.classList.add('scan-locked');
+      await wait(380);
+      stage.classList.remove('scanning', 'scan-locked');
     }
     note.textContent = '';
     delete note.dataset.scanning;

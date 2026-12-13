@@ -9,12 +9,12 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../../../assets/grongo-paw.png" type="image/png">
 <link rel="stylesheet" href="./styles.css">
-<link rel="stylesheet" href="./demo.css?v=99">
+<link rel="stylesheet" href="./demo.css?v=100">
 <link rel="stylesheet" href="./teamgrongo-mascot.css?v=99">
 <script src="./data/demo-data.js?v=94" defer></script>
 <script src="./teamgrongo-mascot-dialogue.js?v=84" defer></script>
 <script src="./teamgrongo-mascot.js?v=84" defer></script>
-<script src="./demo.js?v=99" defer></script>
+<script src="./demo.js?v=100" defer></script>
 <script src="./vine-trail.js?v=98" defer></script>
 </head>
 <body id="top" class="demo-page"><a class="skip-link" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
       <label for="repo-input" class="sr-only">GitHub repository</label>
       <span class="repo-prefix">github.com/</span>
       <input id="repo-input" name="repo" placeholder="owner/repository" spellcheck="false" required>
-      <button class="button scan-button" type="submit">Scan</button>
+      <button class="button scan-button" type="submit">Check</button>
     </form>
     <p class="form-note" id="form-note" role="status"></p>
     <div class="repo-chips" id="repo-chips" aria-label="Repositories wired into this demo"></div>
@@ -60,7 +60,11 @@
     <div class="scan-view" aria-hidden="true">
       <div class="scan-lenses"></div>
       <span class="scan-aim"></span>
-      <span class="scan-readout" id="scan-readout"></span>
+      <span class="scan-aim scan-aim-right"></span>
+      <div class="scan-readout">
+        <span id="scan-readout"></span>
+        <span class="scan-phase" id="scan-phase"></span>
+      </div>
     </div>
   </div>
 </section>
