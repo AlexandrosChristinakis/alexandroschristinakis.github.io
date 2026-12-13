@@ -456,8 +456,8 @@ html:has(body.demo-page){scroll-padding-top:0}
 
 /* each sheet carries its number, as a small stamp in the top-right corner */
 .deck-stage > .sheet{position:relative}
-.deck-stage > .sheet .gr-pdf{margin-right:0}.deck-stage > .sheet .gr-logo{margin-left:max(0px,calc(100px - var(--report-inset)))}
-@media print{.deck-stage > .sheet{background-image:none!important}.deck-stage > .sheet .gr-logo{margin-left:0}}
+.deck-stage > .sheet .gr-pdf{margin-right:0}
+@media print{.deck-stage > .sheet .gr-head::after{display:none!important}}
 
 /* pressed-leaf dividers between the demo steps (drawn by vine-trail.js) */
 .leaf-divider{position:absolute;top:0;left:0;width:100%;height:34px;transform:translateY(-50%);pointer-events:none;overflow:visible}
@@ -471,13 +471,15 @@ html:has(body.demo-page){scroll-padding-top:0}
 @media print{.leaf-divider{display:none!important}}
 
 /* every sheet is an A4 page (1 : 1.414); the front one scrolls inside its own page */
-.deck-stage > .sheet{aspect-ratio:210/297;height:auto;align-self:start;background-repeat:no-repeat;background-position:left 16px top 28px;background-size:82px 82px}
-.deck-stage > .sheet[data-num="1"]{background-image:url("./assets/report-badge-1.png")}
-.deck-stage > .sheet[data-num="2"]{background-image:url("./assets/report-badge-2.png")}
-.deck-stage > .sheet[data-num="3"]{background-image:url("./assets/report-badge-3.png")}
+.deck-stage > .sheet{aspect-ratio:210/297;height:auto;align-self:start;}
+.deck-stage > .sheet[data-num="1"] .gr-head::after{background-image:url("./assets/report-badge-1.png")}
+.deck-stage > .sheet[data-num="2"] .gr-head::after{background-image:url("./assets/report-badge-2.png")}
+.deck-stage > .sheet[data-num="3"] .gr-head::after{background-image:url("./assets/report-badge-3.png")}
 @media print{.deck-stage > .sheet{aspect-ratio:auto;overflow:visible!important}}
 /* one tidy header row on every sheet: badge, logo and Download PDF share a centre line; titles sit underneath */
-.deck-stage > .sheet .gr-head{align-items:center}
+.deck-stage > .sheet .gr-head{align-items:center;grid-template-columns:1fr auto auto;column-gap:14px}
+.deck-stage > .sheet .gr-head::after{content:"";grid-area:1/2;width:74px;height:74px;background:center/contain no-repeat}
+.deck-stage > .sheet .gr-head .gr-pdf{grid-area:1/3}
 .deck-stage > .sheet .gr-head > div{grid-area:2/1/3/-1}
 .deck-stage > .sheet .gr-head .sheet-kicker{margin:0 0 4px}
-@media screen and (max-width:640px){.deck-stage > .sheet{background-position:left 10px top 10px;background-size:64px 64px}.deck-stage > .sheet .gr-logo{margin-left:max(0px,calc(78px - var(--report-inset)))}}
+@media screen and (max-width:640px){.deck-stage > .sheet .gr-head::after{width:56px;height:56px}}
