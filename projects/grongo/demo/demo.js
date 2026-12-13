@@ -97,15 +97,17 @@
   const frame = section => {
     scrollToStep(scrollY + anchorOf(section).getBoundingClientRect().top - headerHeight() - 20);
   };
-  const go = id => {
+  // show a section (with its reveal animation) without moving the page
+  const unveil = id => {
     const section = $(id);
     if (section.hidden) {
       section.classList.remove('reveal');
       section.hidden = false;
       section.classList.add('reveal');
     }
-    frame(section);
+    return section;
   };
+  const go = id => frame(unveil(id));
 
   /* ---------------- step 1: add a repo ---------------- */
   const chips = $('#repo-chips');
@@ -352,6 +354,7 @@
 
     if (isBench) {
       buildRules();
+      unveil('#step-rule');                           // the rule cards are ready below as soon as the index is
       setStep('index', { enable: ['rule'] });
       actions('#index-actions', [['Change a rule', () => { setStep('rule'); go('#step-rule'); }, 'ghost'], ['Baseline report', () => showReport('baseline'), 'ghost']]);
     } else {
