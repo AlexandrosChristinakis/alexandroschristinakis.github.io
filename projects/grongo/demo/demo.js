@@ -154,11 +154,13 @@
       const phase = $('#scan-phase');
       phase.textContent = 'Checking';
       stage.classList.add('scanning');
-      await wait(1320);
+      await wait(620);
+      stage.classList.add('scan-seated');
+      await wait(1050);
       phase.textContent = 'Ready to index';
       stage.classList.add('scan-locked');
       await wait(380);
-      stage.classList.remove('scanning', 'scan-locked');
+      stage.classList.remove('scanning', 'scan-seated', 'scan-locked');
     }
     note.textContent = '';
     delete note.dataset.scanning;
