@@ -136,27 +136,58 @@
       speech.textContent = 'Pick a repository from the examples below.';
       return;
     }
-    await scanRepo(name);
+    await bite(name);
     startRepo(name);
   });
 
-  async function scanRepo(name) {
+  async function bite(name) {
     S.busy = true;
-    const stage = $('#scan-stage');
     const note = $('#form-note');
-    $('.grongo-dialogue').classList.remove('is-visible');
-    note.textContent = `Checking ${name}…`;
-    note.dataset.scanning = '';
-    if (!reduce) {
-      const bounds = stage.getBoundingClientRect();
-      const lenses = bounds.top + bounds.height * .48;
-      if (lenses > innerHeight - 36 || lenses < headerHeight()) frame(stage);
-      stage.classList.add('scanning');
-      await wait(1050);
-      stage.classList.remove('scanning');
-    }
     note.textContent = '';
-    delete note.dataset.scanning;
+    if (reduce) return;
+
+    const stage = $('#bite-stage'), dino = $('#grongo-mascot');
+    const bounds = stage.getBoundingClientRect();
+    const center = bounds.top + bounds.height * .45;
+    if (center > innerHeight - 36 || center < headerHeight()) {
+      frame(stage);
+      await wait(350);
+    }
+
+    const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const from = $('#repo-input').getBoundingClientRect();
+    const to = dino.getBoundingClientRect();
+    const chip = el('div', { class: 'flying-repo', 'aria-hidden': 'true' }, name);
+    chip.style.left = from.left / zoom + 'px';
+    chip.style.top = from.top / zoom + 'px';
+    document.body.append(chip);
+    speech.textContent = `Chomp. Reading ${name}…`;
+    await wait(30);
+    const x = (to.left + to.width * .45 - from.left) / zoom;
+    const y = (to.top + to.height * .35 - from.top) / zoom;
+    chip.style.transform = `translate(${x}px, ${y}px) scale(.3) rotate(-25deg)`;
+    chip.style.opacity = '.2';
+    await wait(650);
+    chip.remove();
+
+    stage.classList.add('chomp');
+    const crumbs = $('#crumbs');
+    for (let i = 0; i < 18; i++) {
+      const crumb = el('i');
+      const angle = Math.random() * Math.PI * 2, distance = 80 + Math.random() * 140;
+      crumb.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+      crumb.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+      crumb.style.setProperty('--r', Math.random() * 360 + 'deg');
+      crumb.style.background = ['#ddf88b', '#ffd66d', '#9fd8a4'][i % 3];
+      crumbs.append(crumb);
+    }
+    await wait(380);
+    stage.classList.remove('chomp');
+    dino.classList.add('munch');
+    await wait(900);
+    crumbs.replaceChildren();
+    dino.classList.remove('munch');
+    speech.textContent = 'Tasty. Indexing it now.';
   }
 
   /* ---------------- index map ---------------- */
@@ -543,14 +574,7 @@
     else if (mode === 'baseline') { title = 'Baseline Compliance Assessment'; sub = 'ACME Internal Data Protection Coding Policy, version 1'; }
     else { const e = D.edits[S.edit]; title = 'Policy Amendment Reassessment'; sub = `Clause ${e.clause || 'P25'}, versions 1 and 2 (amendment ${S.edit})`; }
     head.innerHTML = `<img class="gr-logo" src="./assets/grongo-mark.svg" width="591" height="396" alt="G.R.O.N.G.O."><h3>Memorandum</h3>`;
-    const pdf = el('button', { type: 'button', class: 'button ghost gr-pdf' }, 'Download PDF');
-    pdf.addEventListener('click', () => {
-      const was = document.title;
-      document.title = `G.R.O.N.G.O - ${S.repo.replaceAll('/', ' ')} - ${title}`;
-      window.print();
-      setTimeout(() => { document.title = was; }, 500);
-    });
-    head.append(pdf);
+    head.append(pdfButton(title));
     rep.append(head);
     const meta = el('dl', { class: 'gr-meta' });
     meta.innerHTML = `<div><dt>Subject</dt><dd>${esc(title)}</dd></div><div><dt>Repository</dt><dd>${esc(S.repo)}</dd></div><div><dt>Scope</dt><dd>${esc(sub)}</dd></div><div><dt>Reference</dt><dd>${esc(recordedRun)}</dd></div>`;
@@ -616,6 +640,9 @@
       foot = sourceFoot();
     }
     rep.append(body, el('div', { class: 'gr-foot', html: foot }));
+    buildRegister(mode);
+    buildRunRecord(mode);
+    deck.order = [0, 1, 2]; deck.busy = false; deckLayout();
 
 
     setStep('report', { enable: ['report'] });
@@ -625,6 +652,180 @@
     else acts.unshift(['Try a rule change on FederatedAI/FATE', () => { $('#repo-input').value = 'FederatedAI/FATE'; window.scrollTo({ top: 0 }); $('#repo-form').requestSubmit(); }]);
     actions('#report-actions', acts);
   }
+
+  /* ---------------- the report trio: memorandum, clause register, run record ---------------- */
+  function pdfButton(title) {
+    const pdf = el('button', { type: 'button', class: 'button ghost gr-pdf' }, 'Download PDF');
+    pdf.addEventListener('click', () => {
+      const was = document.title;
+      document.title = `G.R.O.N.G.O - ${S.repo.replaceAll('/', ' ')} - ${title}`;
+      window.print();
+      setTimeout(() => { document.title = was; }, 500);
+    });
+    return pdf;
+  }
+  function sheetHead(sheet, kicker, title) {
+    const head = el('div', { class: 'gr-head' });
+    head.innerHTML = `<img class="gr-logo" src="./assets/grongo-mark.svg" width="591" height="396" alt="G.R.O.N.G.O."><div><p class="sheet-kicker">${esc(kicker)}</p><h3>${esc(title)}</h3></div>`;
+    head.append(pdfButton(title));
+    sheet.append(head);
+  }
+  const metaList = rows => { const m = el('dl', { class: 'gr-meta' }); m.innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join(''); return m; };
+  // flagged state of a chunk in this report (re-check uses the amended verdicts for the chunks it touched)
+  const flaggedIn = (c, mode) => mode === 'recheck' && c.edit === S.edit ? c.state2 === 'issue' : c.state === 'issue';
+
+  function buildRegister(mode) {
+    const sheet = $('#g-register'); sheet.innerHTML = '';
+    const r = S.data;
+    sheetHead(sheet, 'Policy view', 'Clause Register');
+    const body = el('div', { class: 'gr-body' });
+    if (r.kind === 'bench') {
+      const version = mode === 'recheck' ? `version 2 (amendment ${S.edit})` : 'version 1';
+      sheet.append(metaList([['Repository', S.repo], ['Policy', `ACME Internal Data Protection Coding Policy, ${version}`], ['Reference', D.source.bench_run]]));
+      // coverage: every privacy check this repository was read against
+      const cov = reportTable('Coverage by Privacy Check', ['Privacy check', 'Excerpts examined', 'Flagged']);
+      for (const k of CHECKS) {
+        const list = S.chunks.filter(c => c.check === k);
+        if (!list.length) continue;
+        const bad = list.filter(c => flaggedIn(c, mode)).length;
+        reportLine(cov, esc(CHECK_LABEL[k] || k), String(list.length), bad ? `<strong>${bad}</strong>` : vpill('no'));
+      }
+      body.append(cov);
+      // every clause the findings cite, with its wording and the files citing it
+      const cited = new Map();
+      for (const c of S.chunks) {
+        if (!flaggedIn(c, mode)) continue;
+        const ans = mode === 'recheck' && c.edit === S.edit ? c.answer_v2 : c.answer_v1;
+        const refs = new Set(parseAnswer(ans).map(f => f.cite));
+        for (const x of (mode === 'recheck' && c.edit === S.edit ? c.raised_v2 : c.raised_v1) || []) refs.add(x);
+        for (const ref of refs) { if (!cited.has(ref)) cited.set(ref, []); cited.get(ref).push(c.file); }
+      }
+      const reg = el('section', { class: 'gr-register' });
+      reg.append(el('h4', {}, 'Clauses Cited by Findings'));
+      if (!cited.size) reg.append(el('p', { class: 'gr-empty' }, 'No clause was cited: the review identified no potential issues.'));
+      const e = S.edit && D.edits[S.edit];
+      for (const [ref, files] of [...cited].sort()) {
+        const cl = D.clauses[ref];
+        const amended = mode === 'recheck' && e && e.clause === ref;
+        const text = amended ? (e.kind === 'remove' ? 'Clause removed' : e.text.replace(/^P25:\s*/, '')) : (cl ? cl.text : '');
+        const item = el('article', { class: 'gr-clause' + (amended ? ' amended' : '') });
+        item.innerHTML = `<header><b>${esc(ref)}</b>${cl ? `<span>${esc(CHECK_LABEL[cl.check] || cl.check)} · GDPR Art. ${esc(cl.articles.join(', '))}</span>` : ''}${amended ? '<em>amended</em>' : ''}</header>
+          <p>${esc(text || 'Clause wording not in this record.')}</p>
+          <ul>${[...new Set(files)].map(f => `<li>${esc(f)}</li>`).join('')}</ul>`;
+        reg.append(item);
+      }
+      body.append(reg);
+    } else {
+      sheet.append(metaList([['Repository', S.repo], ['Scope', `Changed files in ${r.prs.length} pull requests`], ['Reference', D.source.scan_run]]));
+      const byCheck = new Map(), byArticle = new Map();
+      for (const pr of r.prs) for (const f of pr.files) for (const x of f.findings) {
+        for (const c of x.checks) byCheck.set(c, (byCheck.get(c) || 0) + 1);
+        for (const a of x.articles) { if (!byArticle.has(a)) byArticle.set(a, new Set()); byArticle.get(a).add(f.path); }
+      }
+      const cov = reportTable('Findings by Privacy Check', ['Privacy check', 'Findings', '']);
+      for (const [k, n] of byCheck) reportLine(cov, esc(CHECK_LABEL[k] || k), String(n), '');
+      body.append(byCheck.size ? cov : el('p', { class: 'gr-empty' }, 'No privacy check raised a finding in these pull requests.'));
+      const reg = el('section', { class: 'gr-register' });
+      reg.append(el('h4', {}, 'GDPR Articles Cited'));
+      for (const [a, files] of [...byArticle].sort()) {
+        const item = el('article', { class: 'gr-clause' });
+        item.innerHTML = `<header><b>Art. ${esc(a)}</b></header><ul>${[...files].map(f => `<li>${esc(f)}</li>`).join('')}</ul>`;
+        reg.append(item);
+      }
+      if (byArticle.size) body.append(reg);
+    }
+    sheet.append(body, el('div', { class: 'gr-foot', html: '<p><b>Note.</b> Clause wording is quoted from the policy used in the recorded run. Citations are the model\u2019s own and remain subject to human review.</p>' }));
+  }
+
+  function buildRunRecord(mode) {
+    const sheet = $('#g-run'); sheet.innerHTML = '';
+    const r = S.data;
+    sheetHead(sheet, 'Engineering view', 'Run Record');
+    const body = el('div', { class: 'gr-body' });
+    const stat = (label, value, note = '') => `<div class="run-stat"><b>${esc(String(value))}</b><span>${esc(label)}</span>${note ? `<small>${esc(note)}</small>` : ''}</div>`;
+    if (r.kind === 'bench') {
+      sheet.append(metaList([['Model', `${D.source.bench_system}, one V100 GPU`], ['Repository', S.repo], ['Reference', D.source.bench_run]]));
+      const total = S.chunks.length;
+      const hit = mode === 'recheck' ? S.chunks.filter(c => c.edit === S.edit).length : total;
+      const reused = total - hit;
+      const flips = mode === 'recheck' ? S.chunks.filter(c => c.edit === S.edit && c.flip).length : 0;
+      const grid = el('div', { class: 'run-grid' });
+      grid.innerHTML = stat('excerpts in the index', total) + stat(mode === 'recheck' ? 're-checked' : 'checked (first run)', hit) +
+        stat('reused from cache', reused) + stat('verdicts flipped', flips);
+      body.append(grid);
+      const bars = el('section', { class: 'run-bars' });
+      const pct = total ? Math.round((1 - hit / total) * 100) : 0;
+      bars.innerHTML = `<h4>Model prompts for this ${mode === 'recheck' ? 'rule change' : 'run'}</h4>
+        <div class="run-bar"><span>Re-run everything</span><i style="--w:100%"></i><b>${total}</b></div>
+        <div class="run-bar lime"><span>G.R.O.N.G.O, targeted</span><i style="--w:${total ? (hit / total) * 100 : 0}%"></i><b>${hit}</b></div>
+        <p>${mode === 'recheck' ? `${pct}% fewer model calls: only the excerpts linked to clause ${esc(D.edits[S.edit].clause)} were asked again.` : 'A first run reads every excerpt once. Later rule changes reuse these verdicts.'}</p>`;
+      body.append(bars);
+      body.append(el('p', { class: 'run-context' }, `Whole benchmark run for context: ${D.source.bench_items} items, ${D.source.bench_prompts} prompts, ${D.source.bench_seconds} s on one V100.`));
+    } else {
+      sheet.append(metaList([['Model', `${r.model}, one V100 GPU`], ['Repository', S.repo], ['Reference', D.source.scan_run]]));
+      const nFiles = r.prs.reduce((a, p) => a + p.files.length, 0);
+      const grid = el('div', { class: 'run-grid' });
+      grid.innerHTML = stat('pull requests', r.prs.length) + stat('changed files read', nFiles) + stat('seconds on the GPU', r.seconds) + stat('Wh of GPU energy', r.energy_wh);
+      body.append(grid);
+    }
+    const lines = [...document.querySelectorAll('#log li')].map(li => li.textContent.trim()).filter(Boolean);
+    if (lines.length) {
+      const log = el('section', { class: 'run-log' });
+      log.append(el('h4', {}, 'Run log'));
+      const ol = el('ol');
+      for (const t of lines) ol.append(el('li', {}, t));
+      log.append(ol);
+      body.append(log);
+    }
+    sheet.append(body, el('div', { class: 'gr-foot', html: `<p><b>Retention.</b> ${esc(r.retention_note || 'Source code is held in memory only during the run; the index keeps vectors, verdicts and cited lines.')}</p><p><b>Timing.</b> The demo replays a recorded run; the animation speed is illustrative.</p>` }));
+  }
+
+  /* the three sheets sit in a fanned stack; choosing one pulls it out sideways and slides it to the front */
+  const deck = { order: [0, 1, 2], busy: false };
+  const sheets = () => [$('#g-report'), $('#g-register'), $('#g-run')];
+  function deckLayout() {
+    const all = sheets();
+    deck.order.forEach((idx, pos) => {
+      const sh = all[idx];
+      sh.classList.remove('pos-0', 'pos-1', 'pos-2');
+      sh.classList.add('pos-' + pos);
+      if (pos) sh.setAttribute('aria-hidden', 'true'); else sh.removeAttribute('aria-hidden');
+    });
+    document.querySelectorAll('.deck-tabs button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sheet === deck.order[0])));
+    measureDeck();
+  }
+  function measureDeck() {
+    const front = sheets()[deck.order[0]];
+    $('#report-deck').style.setProperty('--deck-h', front.scrollHeight + 'px');
+  }
+  async function deckShow(idx, animate = true) {
+    if (deck.busy || deck.order[0] === idx) { if (!animate) deckLayout(); return; }
+    const pos = deck.order.indexOf(idx), sh = sheets()[idx];
+    if (animate && !reduce) {
+      deck.busy = true;
+      sh.classList.add('pulled');                    // out to its side, clear of the stack
+      await wait(300);
+    }
+    deck.order.splice(pos, 1);
+    deck.order.unshift(idx);
+    deckLayout();
+    if (animate && !reduce) {
+      await wait(30);
+      sh.classList.remove('pulled');                 // and in to the front
+      await wait(560);
+      deck.busy = false;
+    }
+  }
+  document.querySelectorAll('.deck-tabs button').forEach(b => b.addEventListener('click', () => deckShow(+b.dataset.sheet)));
+  // a sheet at the back is one big button: a click anywhere on it (even on a link inside) just brings it forward
+  sheets().forEach((sh, i) => sh.addEventListener('click', ev => {
+    if (deck.order[0] === i) return;
+    ev.preventDefault(); ev.stopPropagation();
+    deckShow(i);
+  }, true));
+  new ResizeObserver(measureDeck).observe($('#g-report'));
+  new ResizeObserver(measureDeck).observe($('#g-register'));
+  new ResizeObserver(measureDeck).observe($('#g-run'));
 
   function cachedList(list, label) {
     const d = el('details', { class: 'cached-list' });
@@ -639,10 +840,11 @@
     $('#repo-input').value = q.get('repo');
     setTimeout(async () => {
       const name = normalise(q.get('repo')); if (!name) return;
-      await scanRepo(name); await startRepo(name);
+      await bite(name); await startRepo(name);
       const ed = q.get('edit');
       if (ed && S.data.edits?.includes(ed)) { setStep('rule'); go('#step-rule'); await wait(600); await chooseRule(ed); if (q.has('report')) showReport('recheck'); }
-      else if (q.has('report') && S.data.kind === 'scan') showReport('scan');
+      else if (q.has('report')) showReport(S.data.kind === 'scan' ? 'scan' : 'baseline');
+      if (q.has('report') && +q.get('sheet')) { await wait(900); deckShow(+q.get('sheet')); }
     }, 400);
   }
 })();

@@ -9,13 +9,13 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../../../assets/grongo-paw.png" type="image/png">
 <link rel="stylesheet" href="./styles.css">
-<link rel="stylesheet" href="./demo.css?v=105">
-<link rel="stylesheet" href="./teamgrongo-mascot.css?v=99">
+<link rel="stylesheet" href="./demo.css?v=106">
+<link rel="stylesheet" href="./teamgrongo-mascot.css?v=106">
 <script src="./data/demo-data.js?v=94" defer></script>
 <script src="./teamgrongo-mascot-dialogue.js?v=84" defer></script>
 <script src="./teamgrongo-mascot.js?v=84" defer></script>
-<script src="./demo.js?v=105" defer></script>
-<script src="./vine-trail.js?v=98" defer></script>
+<script src="./demo.js?v=106" defer></script>
+<script src="./vine-trail.js?v=106" defer></script>
 </head>
 <body id="top" class="demo-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="masthead wrap"><a class="brand portfolio-brand" href="../../../" aria-label="Alexandros Christinakis, home"><img src="../../../assets/grongo-paw.png" width="40" height="40" alt="">Alexandros Christinakis</a>
@@ -43,7 +43,7 @@
     <p class="form-note" id="form-note" role="status"></p>
     <div class="repo-chips" id="repo-chips" aria-label="Repositories wired into this demo"></div>
   </div>
-  <div class="mascot-stage scan-stage" id="scan-stage">
+  <div class="mascot-stage bite-stage" id="bite-stage">
     <div class="stage-top"><span>GRONGO / 001</span><span id="grongo-coordinates">35° N · 33° E</span></div>
     <button class="mascot-spinner" type="button" aria-label="Spin Grongo" aria-describedby="flip-tally">
       <img class="mascot" id="grongo-mascot" src="../../../assets/grongo-explorer.png" alt="" width="1296" height="1213" fetchpriority="high" draggable="false">
@@ -57,15 +57,10 @@
       <p class="grongo-dialogue-text"></p>
     </div>
     <p class="grongo-dialogue-status" role="status"></p>
-    <div class="scan-view" aria-hidden="true">
-      <div class="scan-optics">
-        <div class="scan-lenses"></div>
-        <div class="scan-hardware">
-          <span class="scan-rim"></span>
-          <span class="scan-rim scan-rim-right"></span>
-        </div>
-      </div>
-    </div>
+    <div class="bite-glow" aria-hidden="true"></div>
+    <div class="jaw jaw-top" aria-hidden="true"></div>
+    <div class="jaw jaw-bottom" aria-hidden="true"></div>
+    <div class="crumbs" id="crumbs" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -126,7 +121,18 @@
     <div class="section-intro">
       <div><h2 id="report-title" class="index-line">04 <span class="dot">·</span> <b class="repo-wood">Review report</b></h2></div>
     </div>
-    <article class="g-report" id="g-report"></article>
+    <div class="report-deck" id="report-deck">
+      <div class="deck-tabs" role="group" aria-label="Choose a report">
+        <button type="button" data-sheet="0" aria-pressed="true"><i>I</i>Memorandum</button>
+        <button type="button" data-sheet="1" aria-pressed="false"><i>II</i>Clause register</button>
+        <button type="button" data-sheet="2" aria-pressed="false"><i>III</i>Run record</button>
+      </div>
+      <div class="deck-stage">
+        <article class="g-report sheet sheet-memo pos-0" id="g-report" aria-label="Memorandum"></article>
+        <article class="g-report sheet sheet-register pos-1" id="g-register" aria-label="Clause register"></article>
+        <article class="g-report sheet sheet-run pos-2" id="g-run" aria-label="Run record"></article>
+      </div>
+    </div>
     <div class="report-actions" id="report-actions"></div>
   </div>
 </section>

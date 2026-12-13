@@ -27,7 +27,8 @@
 @media (max-width: 680px) { .mascot-stage { border-radius: 15px; } }
 
 /* Demo stage layout. */
-.scan-stage.mascot-stage { display: block; width: 100%; height: auto; min-height: 0; max-height: none; align-self: center; isolation: isolate; }
+.bite-stage.mascot-stage { display: block; width: 100%; height: auto; min-height: 0; max-height: none; align-self: center; isolation: isolate; }
+.mascot.munch { animation: munch .5s ease 3; }
 /* undo the showcase's older stage-label styles so the labels match teamgrongo.com */
 .mascot-stage .stage-top, .mascot-stage .stage-bottom > span { background: none; padding: 0; border-radius: 0; color: var(--forest); }
 .mascot-stage .stage-bottom > .spin-control { padding: 6px 12px; border-radius: 999px; background: var(--lime); color: var(--ink); }
