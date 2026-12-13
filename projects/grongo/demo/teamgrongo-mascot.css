@@ -26,10 +26,8 @@
 .mascot-spinner:hover .spin-control, .mascot-spinner:focus-visible .spin-control { background: rgb(236, 255, 169); }
 @media (max-width: 680px) { .mascot-stage { border-radius: 15px; } }
 
-/* demo glue: the stage keeps its bite jaws and crumbs on top */
-.bite-stage.mascot-stage { display: block; width: 100%; height: auto; min-height: 0; max-height: none; align-self: center; isolation: isolate; }
-.mascot-stage .jaw, .mascot-stage .crumbs, .mascot-stage .bite-glow { z-index: 3; pointer-events: none; }
-.mascot.munch { animation: munch .5s ease 3; }
+/* Demo stage layout. */
+.scan-stage.mascot-stage { display: block; width: 100%; height: auto; min-height: 0; max-height: none; align-self: center; isolation: isolate; }
 /* undo the showcase's older stage-label styles so the labels match teamgrongo.com */
 .mascot-stage .stage-top, .mascot-stage .stage-bottom > span { background: none; padding: 0; border-radius: 0; color: var(--forest); }
 .mascot-stage .stage-bottom > .spin-control { padding: 6px 12px; border-radius: 999px; background: var(--lime); color: var(--ink); }

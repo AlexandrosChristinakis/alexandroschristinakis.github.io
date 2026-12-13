@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>G.R.O.N.G.O | Product demo: add a repo, change a rule</title>
+<title>G.R.O.N.G.O | Product demo: scan a repo, change a rule</title>
 <meta name="description" content="Interactive product demo: add a repository, change a policy rule and watch G.R.O.N.G.O re-check only what the change touches.">
 <meta name="theme-color" content="#f6f6ed">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../../../assets/grongo-paw.png" type="image/png">
 <link rel="stylesheet" href="./styles.css">
-<link rel="stylesheet" href="./demo.css?v=98">
-<link rel="stylesheet" href="./teamgrongo-mascot.css?v=84">
+<link rel="stylesheet" href="./demo.css?v=99">
+<link rel="stylesheet" href="./teamgrongo-mascot.css?v=99">
 <script src="./data/demo-data.js?v=94" defer></script>
 <script src="./teamgrongo-mascot-dialogue.js?v=84" defer></script>
 <script src="./teamgrongo-mascot.js?v=84" defer></script>
-<script src="./demo.js?v=94" defer></script>
+<script src="./demo.js?v=99" defer></script>
 <script src="./vine-trail.js?v=98" defer></script>
 </head>
 <body id="top" class="demo-page"><a class="skip-link" href="#main">Skip to content</a>
@@ -38,15 +38,15 @@
       <label for="repo-input" class="sr-only">GitHub repository</label>
       <span class="repo-prefix">github.com/</span>
       <input id="repo-input" name="repo" placeholder="owner/repository" spellcheck="false" required>
-      <button class="button bite-button" type="submit"><span>Bite</span></button>
+      <button class="button scan-button" type="submit">Scan</button>
     </form>
     <p class="form-note" id="form-note" role="status"></p>
     <div class="repo-chips" id="repo-chips" aria-label="Repositories wired into this demo"></div>
   </div>
-  <div class="mascot-stage bite-stage" id="bite-stage">
+  <div class="mascot-stage scan-stage" id="scan-stage">
     <div class="stage-top"><span>GRONGO / 001</span><span id="grongo-coordinates">35° N · 33° E</span></div>
     <button class="mascot-spinner" type="button" aria-label="Spin Grongo" aria-describedby="flip-tally">
-      <img class="mascot" id="bite-dino" src="../../../assets/grongo-explorer.png" alt="" width="1296" height="1213" fetchpriority="high" draggable="false">
+      <img class="mascot" id="grongo-mascot" src="../../../assets/grongo-explorer.png" alt="" width="1296" height="1213" fetchpriority="high" draggable="false">
       <span class="stage-bottom">
         <span id="flip-tally">Times flipped <strong id="flip-count">0</strong></span>
         <span class="spin-control"><span aria-hidden="true">↻</span> Spin Grongo</span>
@@ -57,9 +57,11 @@
       <p class="grongo-dialogue-text"></p>
     </div>
     <p class="grongo-dialogue-status" role="status"></p>
-    <div class="bite-glow"></div>
-    <div class="jaw jaw-top"></div><div class="jaw jaw-bottom"></div>
-    <div class="crumbs" id="crumbs"></div>
+    <div class="scan-view" aria-hidden="true">
+      <div class="scan-lenses"></div>
+      <span class="scan-aim"></span>
+      <span class="scan-readout" id="scan-readout"></span>
+    </div>
   </div>
 </section>
 

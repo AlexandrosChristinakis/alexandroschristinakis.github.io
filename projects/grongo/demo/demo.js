@@ -25,12 +25,6 @@
     PD_UNENCRYPTED: 'ENCRYPTION', RETENTION_MINIMISATION: 'RETENTION', ERASURE_RIGHTS: 'ERASURE',
     SPECIAL_CATEGORY: 'SPECIAL DATA', PD_EXPOSURE: 'EXPOSURE', LLM_PROMPTS: 'AI PROMPTS'
   };
-  const SPEECH = {
-    idle: ['Feed me a repo.', 'I read code. I do not keep it.', 'Logging an email address? Bold choice.'],
-    unknown: 'Never tasted that one. Pick a repo from the list below.',
-    chomp: repo => `Chomp. Reading ${repo}…`,
-  };
-
   let S = { repo: null, data: null, chunks: [], edit: null, busy: false, groups: [], pos: new Map() };
 
   /* ---------------- stepper ---------------- */
@@ -125,7 +119,6 @@
 
   /* Grongo speaks through the Team Grongo dialogue box (teamgrongo-mascot.js) */
   const speech = { set textContent(t) { if (typeof showDialogue === 'function') showDialogue({ text: `* ${t}` }); } };
-  const idleTimer = 0;
 
   function normalise(v) {
     v = v.trim().replace(/^https?:\/\//, '').replace(/^(www\.)?github\.com\//i, '').replace(/\.git$/, '').replace(/\/+$/, '');
@@ -140,45 +133,30 @@
     if (!name) {
       const f = $('#repo-form'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
       $('#form-note').textContent = 'Pick a pre-recorded repository below.';
-      speech.textContent = SPEECH.unknown;
+      speech.textContent = 'Pick a repository from the examples below.';
       return;
     }
-    $('#form-note').textContent = '';
-    await bite(name);
+    await scanRepo(name);
     startRepo(name);
   });
 
-  async function bite(name) {
+  async function scanRepo(name) {
     S.busy = true;
-    clearInterval(idleTimer);
-    const stage = $('#bite-stage'), dino = $('#bite-dino');
-    const from = $('#repo-input').getBoundingClientRect();
-    const to = dino.getBoundingClientRect();
-    const chip = el('div', { class: 'flying-repo' }, name);
-    chip.style.left = from.left + 'px'; chip.style.top = from.top + 'px';
-    document.body.append(chip);
-    speech.textContent = SPEECH.chomp(name);
-    await wait(30);
-    chip.style.transform = `translate(${to.left + to.width * .45 - from.left}px, ${to.top + to.height * .35 - from.top}px) scale(.3) rotate(-25deg)`;
-    chip.style.opacity = '.2';
-    await wait(650);
-    chip.remove();
-    stage.classList.add('chomp');
-    const crumbs = $('#crumbs');
-    for (let i = 0; i < 18; i++) {
-      const c = el('i');
-      const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 140;
-      c.style.setProperty('--dx', Math.cos(a) * d + 'px'); c.style.setProperty('--dy', Math.sin(a) * d + 'px');
-      c.style.setProperty('--r', (Math.random() * 360) + 'deg');
-      c.style.background = ['#ddf88b', '#ffd66d', '#9fd8a4'][i % 3];
-      crumbs.append(c);
+    const stage = $('#scan-stage');
+    const note = $('#form-note');
+    note.textContent = `Scanning ${name}…`;
+    note.dataset.scanning = '';
+    if (!reduce) {
+      const bounds = stage.getBoundingClientRect();
+      const lenses = bounds.top + bounds.height * .48;
+      if (lenses > innerHeight - 36 || lenses < headerHeight()) frame(stage);
+      $('#scan-readout').textContent = name;
+      stage.classList.add('scanning');
+      await wait(1100);
+      stage.classList.remove('scanning');
     }
-    await wait(380);
-    stage.classList.remove('chomp');
-    dino.classList.remove('munch'); void dino.offsetWidth; dino.classList.add('munch');
-    await wait(900);
-    crumbs.innerHTML = '';
-    speech.textContent = 'Tasty. Indexing it now.';
+    note.textContent = '';
+    delete note.dataset.scanning;
   }
 
   /* ---------------- index map ---------------- */
@@ -339,7 +317,7 @@
     log(`<b>retention</b> source code dropped from memory; the index keeps vectors, verdicts and cited lines`, 'dim');
     document.querySelectorAll('.dust').forEach(d => d.classList.remove('on'));
     phase('index ready');
-    speech.textContent = isBench ? 'Indexed. Now change a rule and watch me only re-chew what matters.' : 'Scanned. Want the report?';
+    speech.textContent = isBench ? 'Indexed. Now change a rule and I’ll scan only the affected code.' : 'Scanned. Want the report?';
 
     if (isBench) {
       buildRules();
@@ -393,7 +371,7 @@
       for (let i = 1; i <= newText.length; i += 2) { typed.innerHTML = esc(newText.slice(0, i)) + '<span class="caret"></span>'; await new Promise(r => setTimeout(r, 14)); }
       typed.innerHTML = wordsDiff(e.old, newText);
     }
-    speech.textContent = 'New rule. I smell exactly which code it touches.';
+    speech.textContent = 'New rule. I’ll scan the code it affects.';
     await wait(1100);
     await updateIndex(eid);
   }
@@ -661,7 +639,7 @@
     $('#repo-input').value = q.get('repo');
     setTimeout(async () => {
       const name = normalise(q.get('repo')); if (!name) return;
-      await bite(name); await startRepo(name);
+      await scanRepo(name); await startRepo(name);
       const ed = q.get('edit');
       if (ed && S.data.edits?.includes(ed)) { setStep('rule'); go('#step-rule'); await wait(600); await chooseRule(ed); if (q.has('report')) showReport('recheck'); }
       else if (q.has('report') && S.data.kind === 'scan') showReport('scan');
