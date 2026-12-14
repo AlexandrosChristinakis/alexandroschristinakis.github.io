@@ -323,17 +323,18 @@
 
     const files = new Set(S.chunks.map(c => c.file)).size;
     phase('fetching');
-    log(`<b>fetch</b> ${esc(name)} @ HEAD · held in memory only`);
+    $('#c-chunks-label').textContent = isBench ? 'sample excerpts' : 'PR files';
+    log(isBench ? `<b>load</b> ${S.chunks.length} benchmark excerpts from ${esc(name)} · a sample, not the full repo` : `<b>fetch</b> ${S.data.prs.length} recent pull requests from ${esc(name)} · held in memory only`);
     await wait(500);
-    log(`<b>split</b> ${files} files → ${S.chunks.length} chunks`);
+    log(isBench ? `<b>files</b> ${files} files, one excerpt each` : `<b>split</b> ${S.data.prs.length} pull requests → ${S.chunks.length} changed files`);
     phase('embedding');
     document.querySelectorAll('.dust').forEach(d => d.classList.add('on'));
     for (const [i, c] of S.chunks.entries()) { addChunk(c); counter('#c-chunks', i + 1); await wait(70); }
-    log(`<b>embed</b> ${S.chunks.length} chunks → vectors, grouped by ${isBench ? 'privacy check' : 'pull request'}`);
+    log(`<b>embed</b> ${S.chunks.length} ${isBench ? 'excerpts' : 'files'} → vectors, grouped by ${isBench ? 'privacy check' : 'pull request'}`);
     await wait(300);
 
     phase(isBench ? 'checking · policy v1' : 'checking pull requests');
-    log(isBench ? `<b>check</b> every chunk against policy v1 (first run only)` : `<b>check</b> ${S.data.prs.length} pull requests, ${S.chunks.length} files`);
+    log(isBench ? `<b>check</b> every excerpt against policy v1 (first run only)` : `<b>check</b> ${S.data.prs.length} pull requests, ${S.chunks.length} files`);
     const n = S.chunks.length;
     for (const [i, c] of S.chunks.entries()) {
       setChunk(c, 'hot');
